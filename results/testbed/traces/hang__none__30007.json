@@ -1,0 +1,1 @@
+{"scenario":"hang","controller":"none","seed":30007,"fault":{"kind":"hang","target":"cache","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.003},"oracle":[[0.029,[]],[10.0,["cache"]],[10.615,["api-gw","cache","catalog","search","web"]]],"actions":[],"audit":[],"escalations":[]}

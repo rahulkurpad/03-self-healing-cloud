@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Scenario & Loop & $-$dep. & $-$envelope & $-$scope & $-$approval & $-$verify & $-$rollback & $-$backoff & $-$settle & $-$cap & $-$breaker \\
+\midrule
+Dependency down & 100.0 & 48.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Policy misconfig. & 100.0 & 48.0 & 99.6 & 100.0 & 100.0 & 99.4 & 99.8 & 100.0 & 100.0 & 100.0 & 99.8 \\
+Resource exhaustion & 100.0 & 48.6 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Config drift & 99.8 & 7.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 99.8 \\
+Network partition & 100.0 & 54.2 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Stale desired state & 85.2$^{\dagger}$ & 45.4$^{\dagger}$ & 84.6$^{\dagger}$ & 85.0$^{\dagger}$ & 0.0$^{\ddagger}$ & 85.6$^{\dagger}$ & 86.0$^{\dagger}$ & 87.0$^{\dagger}$ & 85.4$^{\dagger}$ & 85.8$^{\dagger}$ & 86.2$^{\dagger}$ \\
+Correlated (3 faults) & 99.8 & 36.6 & 99.8 & 99.4 & 100.0 & 99.6 & 99.8 & 99.8 & 99.2 & 99.6 & 99.6 \\
+Hung process & 96.8 & 46.4 & 97.4 & 96.0 & 97.4 & 97.8 & 96.6 & 97.4 & 97.2 & 95.8 & 95.8 \\
+Flaky liveness probe & 42.6 & 23.0 & 44.2 & 40.0 & 0.0 & 44.2 & 44.2 & 43.2 & 43.4 & 41.0 & 43.4 \\
+Ledger too tight & 97.4 & 56.8 & 100.0 & 97.0 & 97.4 & 97.0 & 96.8 & 97.2 & 98.0 & 96.8 & 97.4 \\
+Ledger too loose & 86.4$^{\dagger}$ & 44.4$^{\dagger}$ & 84.8$^{\dagger}$ & 88.2$^{\dagger}$ & 0.0$^{\ddagger}$ & 83.0$^{\dagger}$ & 86.2$^{\dagger}$ & 86.6$^{\dagger}$ & 84.6$^{\dagger}$ & 85.6$^{\dagger}$ & 86.4$^{\dagger}$ \\
+\midrule
+Mean, core 7 & 97.8 & 41.1 & 97.7 & 97.8 & 85.7 & 97.8 & 97.9 & 98.1 & 97.8 & 97.9 & 97.9 \\
+Mean, all 11 & 91.6 & 41.7 & 91.9 & 91.4 & 72.3 & 91.5 & 91.8 & 91.9 & 91.6 & 91.3 & 91.7 \\
+\bottomrule
+\end{tabular}

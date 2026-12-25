@@ -1,0 +1,1 @@
+{"scenario":"stale_ready","controller":"none","seed":30002,"fault":{"kind":"stale_ready","target":"idp","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.001},"oracle":[[0.125,[]],[10.175,["auth","idp"]],[10.431,["api-gw","auth","checkout","idp","orders","payments","web"]]],"actions":[],"audit":[],"escalations":[]}

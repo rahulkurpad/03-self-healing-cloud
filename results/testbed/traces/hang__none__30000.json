@@ -1,0 +1,1 @@
+{"scenario":"hang","controller":"none","seed":30000,"fault":{"kind":"hang","target":"db-a","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.002},"oracle":[[0.046,[]],[10.087,["db-a"]],[10.389,["catalog","db-a"]],[10.696,["api-gw","auth","catalog","checkout","db-a","inventory","orders","payments","web"]]],"actions":[],"audit":[],"escalations":[]}

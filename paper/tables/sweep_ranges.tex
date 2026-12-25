@@ -1,0 +1,23 @@
+\begin{tabular}{@{}p{0.17\textwidth}lp{0.11\textwidth}llllll@{}}
+\toprule
+Swept parameter & Values & Scenario & Comparator & Loop clean (\%) & Comp.\ clean (\%) & Loop TTR (s) & Comp.\ TTR (s) \\
+\midrule
+Operator time scale & 0.25--4 & Correlated (3 faults) & Manual & 98--100 & 24--94 & 427--443 & 675--3480 \\
+Approval latency scale & 0.25--4 & Policy misconfig. & Rules+Gov & 100 & 100 & 73--786 & 75--807 \\
+P(approve harmful plan) & 0--1 & Stale desired state & Rules+Gov & 0--100 & 0--100 & -- & -- \\
+False-not-ready prob.\ (false-ready $=2\times$, cap 0.2) & 0--0.15 & Dependency down & Rules & 100 & 100 & 30 & 30 \\
+Restart duration (s) & 5--80 & Dependency down & Rules & 100 & 0--100 & 15--90 & 15--170 \\
+Scale-out duration (s) & 10--180 & Resource exhaustion & Rules & 100 & 100 & 20--190 & 20--190 \\
+Action failure prob. & 0--0.6 & Correlated (3 faults) & Rules & 89--100 & 100 & 427--1258 & 304--408 \\
+Debounce (obs.) & 1--4 & Correlated (3 faults) & Rules & 99--100 & 100 & 439--461 & 302--328 \\
+Telemetry delay (s) & 0--30 & Correlated (3 faults) & Rules & 100 & 100 & 440--462 & 307--342 \\
+Human error prob. & 0--0.2 & Correlated (3 faults) & Manual & 99--100 & 62--98 & 443 & 1575--1753 \\
+P(operator starts at root) & 0.3--1 & Correlated (3 faults) & Manual & -- & 90--93 & -- & 1562--1668 \\
+P(wrong first action) & 0--0.6 & Correlated (3 faults) & Manual & -- & 93--94 & -- & 1608--1610 \\
+P(recognise partition) & 0.4--1 & Network partition & Manual & -- & 84--100 & -- & 536--566 \\
+Log-normal sigma scale & 0.5--2 & Correlated (3 faults) & Manual & 100 & 82--94 & 412--492 & 1464--1968 \\
+Audit period (s) & 300--3600 & Policy misconfig. & Manual+audit & -- & 70--96 & -- & 778--877 \\
+Verification window (s) & 15--120 & Stale desired state & -- & 88 & -- & -- & -- \\
+Liveness-probe lie prob. & 0.1--0.8 & Flaky liveness probe & Rules & 32--34 & 0 & -- & -- \\
+\bottomrule
+\end{tabular}

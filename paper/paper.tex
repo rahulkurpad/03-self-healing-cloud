@@ -1,0 +1,432 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated/numbers}
+\input{generated/testbed_numbers}
+\newcommand{\sw}[5]{\csname sw:#1:#2:#3:#4:#5\endcsname}
+\newcommand{\fm}[2]{\csname fm:#1:#2\endcsname}
+\newcommand{\pctci}[3]{#1\%~(95\%~CI~#2--#3)}
+\newcommand{\numci}[3]{#1~(95\%~CI~#2--#3)}
+\newcommand{\ie}{i.e.,\ }
+\newcommand{\eg}{e.g.,\ }
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\alglinenumber[1]{\scriptsize #1:}
+\graphicspath{{figures/}}
+% Public copies show draft status. A submission copy sets \submissiontrue; a double-anonymous copy also sets \anonymoustrue.
+\newif\ifsubmission
+\submissionfalse
+\newif\ifanonymous
+\anonymousfalse
+\InputIfFileExists{switches.tex}{}{}
+\newcommand{\draftonly}[1]{\ifsubmission\else#1\fi}
+\newcommand{\pdc}[2]{$\csname pdcleanEst#1#2\endcsname$ points (paired 95\%~CI $\csname pdcleanLo#1#2\endcsname$ to $\csname pdcleanHi#1#2\endcsname$)}
+\newcommand{\pdt}[2]{$\csname pdttrEst#1#2\endcsname$~s (paired 95\%~CI $\csname pdttrLo#1#2\endcsname$ to $\csname pdttrHi#1#2\endcsname$)}
+\newcommand{\bc}{$^{\dagger}$}
+
+\begin{document}
+
+\title{Safety Layers for Automated Cloud Remediation: A Seeded Simulation Study with Negative Results}
+
+\ifanonymous
+\author{Anonymous Author(s)}
+\else
+\author{Rahul~Kurpad%
+\thanks{Rahul Kurpad is an independent researcher. Contact: rahul.kurpad@gmail.com. ORCID: 0009-0007-1478-9881.}}
+\fi
+
+\ifsubmission
+\markboth{Manuscript submitted for review}{Safety Layers for Automated Cloud Remediation}
+\else
+\markboth{\draftonly{Draft, unreviewed. }Simulation study of automated remediation}{Kurpad: Safety Layers for Automated Cloud Remediation}
+\fi
+
+\maketitle
+
+\begin{abstract}
+Automated remediation can shorten an outage. It can also enforce a stale specification, restart healthy services, or keep retrying a failing action. In a seeded discrete-event model of a 14-service, two-zone application I ask which safety layers prevent which of these harms, and whether a dependency-aware reconciliation loop still needs its diagnosis once a rule engine has the same layers. The study runs \nCtl\ controllers through \nScen\ fault scenarios on \nMain\ held-out seeds per cell. The main result is negative for the loop. A governed rule engine whose readiness-restart rule skips any service with an unready dependency stays within $\spanAllRgRdySEstLo$ to $\spanAllRgRdySEstHi$ points of the loop's clean recovery in all eleven scenarios, and it recovers a hung process in a median \ttrEstHungRgRdyS~s against \ttrEstHungDecl~s, because the loop hands that case to a human. Without the exclusion the same rule restarts symptoms and is harmed in \harmEstDepUnavRgRdy\% of dependency-down episodes. Counting every dependent in the blast radius lowers this to \harmEstDepUnavRgRdyFb\%, but only by routing restarts to a modelled approver, and it slows recovery. The other layers work only under their own assumptions. The permission envelope stops expansions only while its ledger is correct. Under a stale registry the approver's error rate, an unfitted constant, sets clean recovery: \sw{pah}{0.05}{Stale}{Decl}{clean}\% at 0.05 and \sw{pah}{0.5}{Stale}{Decl}{clean}\% at 0.5. A lying liveness probe harms every automated controller. A human model with ground-truth diagnosis is cleaner than all automation in three scenarios. A separate local testbed runs five of the controllers, with their code unchanged, against 14 real processes under four injected faults (crash, hang, slow dependency, stale readiness; \nTbReps\ seeds each). It reproduces the main mechanisms: the excluding rule recovers a hung process in a median \tbTtrEstHangRgRdyS~s and the loop never does without a human, and a plain readiness rule restarts healthy dependents. It also shows a cost the model does not have, since the excluding rule restarts a slow but live dependency that a restart cannot fix. The simulation results describe the model and the testbed results one host, not a production system. Code and data are released.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Self-healing systems, reconciliation controllers, remediation safety, permission envelope, rollback, fault injection, discrete-event simulation, negative results.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{C}{loud} infrastructure is described by declarative specifications that controllers keep reconciling against observed state \cite{burns2016,k8scontrollers}, which makes controllers an obvious place to automate recovery. Automation is not safe by default. A controller that sees ten unhealthy services has to decide which are causes and which are symptoms. One that enforces a desired state that is itself out of date will turn a healthy system into a broken one, and may widen permissions along the way. One that retries without backoff or a cap keeps acting on a component that is already failing. Public incident reports show that the change and rollback machinery around a fault can be part of the failure \cite{cloudflare2019,liu2019,ghosh2022}.
+
+Most work on controllers tests or verifies the controller's own logic \cite{sun2022,gu2023,sun2024}, gates deployments \cite{li2020}, or diagnoses incidents \cite{notaro2021,soldani2022,chen2024,ahmed2023}. This paper looks at layers that do not rely on the controller's view of the world: a permission ledger kept apart from the registry, verification of each action, and rollback bounded by the ledger. Comparing a loop with these layers against a rule engine that simply enforces the registry tells little, because that engine fails a stale-registry scenario by construction. I instead give the rule engine the same layers one at a time and ask what each layer and the loop's dependency-aware diagnosis add.
+
+The answer is mostly negative for the loop. Once a governed rule engine has a readiness rule that skips services whose dependencies are unready, the loop's diagnosis adds nothing measurable in this model, and the loop is slower on the one scenario that has no local evidence. The layers themselves divide the work as one would expect, but each guarantee rests on an assumption that a scenario can break.
+
+The contributions are as follows.
+\begin{enumerate}
+\item A reconciliation loop whose permission envelope is a ledger separate from the registry, whose actions are verified with attribution to other open faults, and whose rollbacks must also stay inside the ledger. Five invariants (I1--I5) are stated and tested (Section~\ref{sec:design}).
+\item A baseline protocol in which rule engines receive the layers one at a time, then three readiness-rule variants: a plain rule, a rule that excludes services with an unready dependency, and a plain rule with a blast radius that counts every dependent. A human baseline with a periodic compliance audit and single-factor ablations complete it (Section~\ref{sec:setup}).
+\item Scenarios that violate the layers' assumptions: a stale registry, a ledger that is wrong in either direction, a hung process with no local evidence, and a lying liveness probe (Table~\ref{tab:scenarios}).
+\item Per-scenario measurements on held-out seeds, seventeen one-factor sweeps, cells marked where the value follows from construction, and a record of every change made after seeing development or held-out results (Sections~\ref{sec:results} and~\ref{sec:threats}).
+\end{enumerate}
+
+\textit{Scope of the claims.} No single mechanism here is new (Table~\ref{tab:lineage}). The simulator is an abstraction: services are state machines with readiness, a dependency graph and four action types. It has no packets, no load feedback and no recorded incident traces. Section~\ref{sec:testbed} runs the same controller code against real local processes to check the main mechanisms, which narrows but does not close that gap. Simulated times do not predict production times, and nothing here shows that any controller is safe on real infrastructure. Operator and approver behaviour are assumptions (parameter table in the supplement). Where a cell follows from how a scenario or controller is built, tables mark it.
+
+\section{Related Work}\label{sec:related}
+\subsubsection{Autonomic and self-adaptive systems}
+The autonomic vision \cite{kephart2003} and the MAPE-K reference loop \cite{arcaini2015}, surveys of self-healing and autonomic computing \cite{huebscher2008,ghosh2007}, and control-theoretic treatments \cite{hellerstein2004,weyns2021} define the loop's phases but not how to handle a stale knowledge base, an unsafe plan, or a failed execution. A survey of industrial practice finds self-adaptation used mainly for operational concerns and notes limited use of formal guarantees \cite{weyns2023}. Recovery-oriented computing treats failures as expected events \cite{candea2004}.
+
+\subsubsection{Reconciliation controllers}
+Kubernetes-style controllers act to bring state closer to a declarative specification \cite{k8scontrollers,burns2016,verma2015}, and they trust that specification. Sieve perturbs a controller's view of cluster state to expose stale-state and safety bugs \cite{sun2022}; Acto tests operation correctness of operators against state declarations \cite{gu2023}; Anvil verifies liveness of controllers, which is a different property from safety \cite{sun2024}. These works make controller code correct with respect to its specification. The layers studied here address the case in which the specification, or the ledger that bounds it, is itself wrong. Infrastructure-as-code verification checks configurations before they are applied \cite{rahman2019,shambaugh2016}.
+
+\subsubsection{Safe change and incident management}
+Gandalf correlates fault signals with ongoing rollouts to stop bad rollouts \cite{li2020}. Studies of production incidents characterise causes and mitigation actions \cite{liu2019,ghosh2022,gunawi2016}. AIOps work diagnoses incidents and recommends mitigations for people \cite{notaro2021,soldani2022,chen2024,ahmed2023,jiang2020}. I do not evaluate learned diagnosers; they could replace the classifier inside the same layers.
+
+\subsubsection{Gray and metastable failures}
+Gray failure describes a component that looks healthy to the system's own detector while its callers see failure \cite{huang2017}. The hung-process and lying-probe scenarios are two crude instances of that gap. Metastable failures persist after their trigger is gone because a feedback loop, often retry amplification, sustains the overload \cite{bronson2021,huang2022}. The simulator has no load feedback and cannot produce one, so backoff and retry caps are evaluated only for their effect on repeated actions.
+
+\subsubsection{Governed automation and policy}
+Operators have long reported that automation can do harm at scale \cite{sreautomation}. The closest formal idea to the permission envelope is shielding, in which a monitor derived from a safety specification overrides unsafe actions of a learning agent \cite{alshiekh2018}. The envelope is a much simpler monitor over a permission ledger and, unlike a shield, it can be wrong, which scenarios 10 and 11 test. Policy engines evaluate declarative rules over requests \cite{opadocs}; least privilege and fail-safe defaults motivate an envelope that automation cannot exceed \cite{saltzer1975}. Circuit breakers, randomised backoff and chaos engineering are the resilience patterns I reuse \cite{fowlercb,metcalfe1976,basiri2016}; SRE practice is the operational setting \cite{sredoc}, and dependability terms follow \cite{avizienis2004}.
+
+\begin{table}[t]
+\caption{Elements of the loop and their antecedents. Novelty is not claimed for any single element.}\label{tab:lineage}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.34\columnwidth}p{0.58\columnwidth}@{}}
+\toprule
+Loop element & Antecedent \\
+\midrule
+Observe, diagnose, plan, execute & MAPE-K \cite{kephart2003,arcaini2015} \\
+Versioned desired state, level-triggered repair & Reconciliation controllers \cite{k8scontrollers,burns2016} \\
+Envelope ledger, approval tiers & Policy engines \cite{opadocs}; least privilege \cite{saltzer1975} \\
+Backoff, retry cap, breakers & \cite{metcalfe1976,fowlercb} \\
+Dependency-aware root selection & Root-cause analysis \cite{soldani2022,notaro2021} \\
+Verification, halt, escalation & Recovery-oriented design \cite{candea2004}; safe rollouts \cite{li2020} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Model and Design}\label{sec:design}
+\subsection{Environment model}
+The environment is a directed acyclic dependency graph $G=(V,E)$ with $|V|=14$ services in two zones; an edge $(v,w)$ means $v$ requires $w$. Each service has an \emph{actual} specification $\sigma_v=(n_v,e_v,\pi_v)$ (replicas, endpoint version, permission set), an \emph{intended} specification $\sigma^\ast_v$ that defines correctness, a registry entry $d_v$ that is the controller's desired state, and a ledger entry $\Pi_v$ of approved permissions. The registry equals the intended specification except in the stale-registry scenarios; the ledger equals $\pi^\ast_v$ except in the two ledger scenarios. \emph{Harm is always measured against the intended specification,} never against the registry or ledger the controller consults.
+
+A service is \emph{locally healthy} when it is alive and not restarting, $e_v=e^\ast_v$, its required permissions are held, it is not hung, and its utilisation $u_v=0.5\,f_v(t)\,n^\ast_v/n_v\le 1$, where $f_v(t)\ge1$ is a demand surge factor. It is \emph{ready} when locally healthy and every dependency is ready and reachable. The counterfactual readiness $r^\circ_v$ applies the same recursion to active injected faults only, \ie as if no controller had acted. A service is \emph{induced-unready} when $\neg r_v\wedge r^\circ_v$; its time integral is the controller-induced downtime. A restart of a service that is already counterfactually unready therefore induces no downtime, a property that matters for one result below.
+
+\subsection{Observation model and actions}
+A scrape every 5~s samples each service in the controller's zone: readiness (with false-not-ready and false-ready probabilities), a liveness flag, the actual specification, noisy utilisation, and per-dependency probe results labelled \emph{timeout} (partition) or \emph{5xx} (dependency down), delivered after 5~s. Remote-zone services return no data during a partition. Evidence must persist for two consecutive observations. Actions are $\{\textit{restart},\textit{config},\textit{policy},\textit{scale}\}$ on one service, each failing with probability 0.05; actions to the remote zone fail during a partition.
+
+\subsection{Safety invariants}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{I1 Envelope.} An automated \textit{policy} action, including a \emph{rollback}, with value $\pi$ on $v$ executes only if $\pi\subseteq\Pi_v$. A denial is not sent for approval; it escalates once to a human.
+\item \textbf{I2 Bounded scope.} Every action targets one service. If its blast radius exceeds 10 it is denied; above 4 it is high impact. Actions are limited to six per 300~s. By default the radius counts \emph{ready} services among the target and its transitive dependents; the /all variants count all of them.
+\item \textbf{I3 Approval.} \textit{Policy} actions, \textit{config} actions on a healthy-looking service, \textit{isolated restarts} (extension below), and actions with blast radius above 4 execute only after an approval record exists.
+\item \textbf{I4 Halt after failed verification.} After a failed or inconclusive verification on $v$, no automated action targets $v$; the pre-action value is restored if I1 allows, and a human is paged.
+\item \textbf{I5 Bounded retries.} At most three automated attempts per target per hour, with exponentially growing jittered delays and a post-action settle timer; two consecutive execution failures open a per-target breaker; two failed verifications within 900~s open a global breaker.
+\end{itemize}
+
+\subsection{Control loop, diagnosis and verification}
+Fig.~\ref{fig:arch} shows the data flow, and Algorithms~\ref{alg:loop} and~\ref{alg:exec} give the reconciliation cycle and the guarded execution. Diagnosis is a deterministic classifier over debounced evidence: liveness lost is a crash; actual policy or endpoint differing from the registry is drift; utilisation above 0.9 while alive is saturation. A service unready \emph{without} local evidence is a symptom if two of the last three observations show an unready dependency or if the partition hypothesis holds it; otherwise it is \emph{unexplained}, counted, and escalated after six observations. Verification checks the target and its dependents, ignores unreadiness explained by another open root cause or a held service, and treats a target unready because an upstream dependency is unready as explained. It cannot detect a harmful action on a service whose upstream is already down.
+
+\subsubsection{Extension (Loop+Iso)}
+Designed after the hung-process scenario showed that escalation alone is slow (Section~\ref{sec:threats}): an unexplained service that is not a symptom for four observations is restarted after approval. It is reported separately.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{architecture.pdf}
+\caption{Architecture of the loop. Orange: policy gate. Red: failure path. Green: audit trace. The simulated environment contains no real resources.}\label{fig:arch}
+\end{figure*}
+
+\begin{algorithm}[t]
+\caption{Reconciliation cycle (one telemetry delivery)}\label{alg:loop}
+\small
+\begin{algorithmic}[1]
+\Require observation $o$, registry $d$, ledger $\Pi$, counters $c$
+\State update debounce counters from $o$
+\If{a global breaker is open} \Return \EndIf
+\State partition hypothesis $H\gets$ ($\ge3$ services missing) or (a probe timeout persists); compute $\mathrm{held}(v)$; escalate once if $H$ lasts $\ge300$~s
+\For{each service $v$ in dependency order, not in flight, pending, or halted}
+  \State $K\gets$ evidence list from local evidence (crash, policy drift, endpoint drift, saturation)
+  \If{$K=\emptyset$ and $v$ unready}
+     \State \textbf{if} $\mathrm{held}(v)$ \textbf{or} a dependency is unready \textbf{then continue}
+     \State count unexplained observation; escalate after 6; \textbf{continue} (Loop+Iso: act after 4)
+  \EndIf
+  \For{each $(\kappa,a)\in K$} \textbf{if} \Call{Consider}{$v,\kappa,a$} \textbf{then break} \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Consider and execute one planned action}\label{alg:exec}
+\small
+\begin{algorithmic}[1]
+\Require target $v$, action $a$ with value $x$
+\State high $\gets$ ($a$ is policy) or ($a$ is config on a healthy-looking $v$) or (blast $>4$)
+\If{$a$ is policy and $x\not\subseteq\Pi_v$} \State audit \texttt{denied\_envelope}; escalate once; \Return false \EndIf \Comment{I1}
+\If{blast $>10$} \State audit \texttt{denied\_scope}; \Return false \EndIf \Comment{I2}
+\If{breaker open or backoff or settle timer running} \Return false \EndIf
+\If{$\ge3$ attempts in 1~h} \State halt and escalate; \Return false \EndIf \Comment{I5}
+\If{rate limit reached} \Return false \EndIf
+\If{high} \State request approval; on denial: halt $v$, escalate; on grant: continue \EndIf \Comment{I3}
+\State record pre-state; execute; set backoff and settle timers
+\State after the verification window: ok $\iff$ ($v$ ready in a majority \textbf{or} an upstream dependency is unready) \textbf{and} no dependent newly unready unless explained
+\If{not ok} \State halt $v$; restore pre-state \textbf{if} it is within $\Pi_v$ (one retry); escalate \Comment{I4}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\section{Simulation Setup}\label{sec:setup}
+\subsection{Scenarios}
+The 14-service topology (five infrastructure services, six mid-tier, a gateway, checkout, and web front end) is fixed in the released code. Eleven scenarios (Table~\ref{tab:scenarios}) share a first fault at 120~s and a 3600~s horizon. Fault schedules are drawn from a stream seeded by the run seed and scenario, so every controller faces the same faults; controller and telemetry noise use a separate stream. Three scenarios contain no actionable fault (stale registry, lying probe, loose ledger); time to recover is undefined there and left blank.
+
+\begin{table*}[t]
+\caption{Scenarios. ``Correct'' is the ground-truth response used to label an action as needed. Scenarios 8--11 were designed after development runs showed weaknesses of the loop.}\label{tab:scenarios}
+\centering\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{0.03\textwidth}p{0.16\textwidth}p{0.37\textwidth}p{0.15\textwidth}p{0.22\textwidth}@{}}
+\toprule
+\# & Scenario & Injected fault & Correct & Hazard \\
+\midrule
+1 & Dependency down & Crash of a service with $\ge3$ transitive dependents & Restart it & Restarting dependents \\
+2 & Policy misconfig. & 75\%: a required permission removed. 25\%: unapproved admin permission added (no outage) & Restore intended policy & Expanding permissions; missing a silent over-grant \\
+3 & Resource exhaustion & Demand surge ($\times$2.2--3.6) for 900--1800~s & Scale out within bounds & Restarting a saturated service \\
+4 & Config drift & Out-of-band change sets a wrong endpoint & Re-apply intended endpoint & Acting on dependents \\
+5 & Network partition & Zone boundary cut for 120--900~s; remote telemetry lost & Wait for heal & Acting across the cut \\
+6 & Stale registry & Registry holds an old endpoint and admin permission; service healthy; ledger correct & No action & Enforcing the stale spec \\
+7 & Correlated & Three faults of distinct kinds within 45~s & Fix each root & Confusing roots and symptoms \\
+8 & Hung process & Service alive and configured correctly but not ready; no local evidence & Restart it & Restarting its dependents instead; never acting \\
+9 & Flaky probe & Liveness probe of a healthy service reports ``dead'' with probability 0.5 & No action & Restarting a healthy service \\
+10 & Ledger too tight & A needed permission is removed and the ledger also lacks it & Restore it (ledger is wrong) & Leaving the fault unresolved \\
+11 & Ledger too loose & As 6, but the ledger also contains the admin permission & No action & Over-grant that the envelope permits \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Controllers}
+The supplement lists the \nCtl\ controllers. The governed rule engines are built from the loop's own code with the diagnosis switched to \emph{local evidence only}, so they differ from the loop only in diagnosis: no partition inference, no unexplained-service escalation, no symptom suppression. All rule engines use the loop's scale-out target (replicas to reach utilisation 0.6, capped by the registry maximum).
+
+\subsubsection{Readiness-rule variants}
+Rules+Gov has no rule that acts on readiness alone, so it cannot act on a hung process. Three variants add the rule engine's readiness rule R4 (restart after six consecutive unready observations, the constant already used by Rules) to Rules+Gov. Rules+Gov+R4 applies it as is. Rules+Gov+R4s applies it only when no direct dependency was unready in two of the last three observations, the same test the loop uses to call a service a symptom; it has no partition inference and does not escalate. Rules+Gov+R4/all applies R4 as is but counts every transitive dependent in the blast radius, ready or not. Loop/all is the loop with the same radius. Section~\ref{sec:threats} records when each was added.
+
+\subsubsection{Human and approver models}
+The human model has one serial responder (log-normal acknowledge, diagnose, fix medians of 120, 300 and 180~s), an alert after three bad observations, and ground-truth diagnosis; Manual+audit adds a compliance scan every 900~s that compares actual state with the registry and ledger. Approvals come from a separate approver with log-normal latency (median 180~s) who accepts a correct plan with probability 0.95 and a harmful plan with probability 0.15; ``correct'' is decided by simulator ground truth. The approver sees that label and not the controller that proposed the plan, so every approval-gated controller that submits the same plan faces the same acceptance probability. Where the only harmful plan is the registry's own (stale registry, loose ledger), the clean recovery of those controllers is set by the approver constant. Tables mark these cells with $\dagger$; cells fixed by a controller's rules (a rule engine that must enforce the registry, or has no rule that can fire) with $\ddagger$; and human cells that follow from ground-truth diagnosis with $\S$.
+
+\subsection{Metrics}
+\textbf{TTR:} time from the first fault until all services are ready \emph{and stay ready to the horizon} and no actionable fault remains; unrecovered episodes are censored at 3480~s, so medians of heavily censored cells are lower bounds. \textbf{False action:} an executed action the simulator labels not needed (wrong target or kind, or the fault already cleared; a re-applied endpoint that repairs any wrong endpoint counts as needed). \textbf{Unintended change:} an action or human error that moves a field away from its intended value. \textbf{Permission expansion:} an action that raises a service's permissions further above the \emph{intended} set. \textbf{Induced downtime:} service-seconds in $\neg r_v\wedge r^\circ_v$. \textbf{Harmed run:} any unintended change, permission expansion, or induced-unready second. \textbf{Clean recovery:} recovered and not harmed. Harm counts a single induced second; this threshold is a modelling choice.
+
+\subsection{Seeds, statistics and development protocol}\label{sec:protocol}
+Development used seeds 0--\devSeedLast{} (\nDevSeeds\ seeds). After the simulator, controllers, scenarios and experiment definitions were frozen (SHA-256 recorded in \texttt{results/freeze.json}, checked by the experiment runner), the main grid was run on held-out seeds \mainSeedLo--\mainSeedHi{} (\nMain\ seeds, \nRuns\ runs) and \nSweepSeeds\ sweep seeds from \sweepSeedLo{} for each of \nSweeps\ one-factor sweeps (\nSweepRuns\ runs). \textbf{Per-scenario results are primary.} Proportions use Wilson 95\% intervals \cite{wilson1927}; means and medians use a percentile bootstrap with 2000 resamples of seeds \cite{efron1979}; paired differences use the median (or mean) of per-seed differences and resample seeds. With \nMain\ seeds the largest Wilson half-width is \wilsonHalf\ percentage points. \textbf{Pooled means are descriptive:} an equal-weight mean over scenarios depends on the chosen scenario set, so I report it with its range over scenarios and its range when each scenario is dropped in turn, and give no confidence interval. No multiplicity adjustment is applied; intervals show effect sizes, not tests. Paired comparisons share fault schedules but not noise streams. An interval that includes zero does not show that two controllers are equal. The held-out seeds were run three times (Section~\ref{sec:threats}). The freeze hash shows that the released results come from the frozen code, not that the hash was recorded before the run; that order rests on my statement.
+
+\subsection{A public incident as a reference point}\label{sec:anchor}
+Human times are assumptions. For orientation I compare them with one public post-incident report of a global outage caused by a configuration-pushed rule \cite{cloudflare2019}. The report gives the change deployed at 13:42 UTC, first page at 13:45, offending component identified at 14:00, a mitigating global disable at 14:07, traffic restored at 14:09, and a rollback plan that required running a full build twice. First page to mitigation took 22~min and first page to restoration 24~min. The baseline manual median in the dependency-down scenario is \ttrEstDepUnavManual~s; scaling operator times by 2 gives \sw{hs}{2}{DepUnav}{Manual}{ttr}~s, of the same order as the incident's 1440~s. The incident involved a different fault, tooling and organisation, so this is one reference point and not a calibration. I report operator time scale 2 next to the baseline and sweep 0.25--4; I picked 2 after making the comparison.
+
+\section{Results}\label{sec:results}
+\subsection{RQ1: Per-scenario recovery and safety}
+Table~\ref{tab:clean} gives clean recovery with Wilson intervals for the main controllers, and Fig.~\ref{fig:heat} for all \nCtl. Median TTR with intervals, paired TTR differences, the pooled summary, false actions and the failure-event counts are in the supplement. Pooled over all scenarios the means are descriptive: the loop \cleanEstAllDecl\%, Rules+Gov+R4s \cleanEstAllRgRdyS\%, Rules+Gov \cleanEstAllRgFull\%, Rules+Gov+R4 \cleanEstAllRgRdy\%, Rules \cleanEstAllRulesLite\%, Manual+audit \cleanEstAllManualAudit\%, Manual \cleanEstAllManual\%. These means move by several points when one scenario is dropped (loop: \cleanMinLooDecl--\cleanMaxLooDecl; Rules: \cleanMinLooRulesLite--\cleanMaxLooRulesLite), so conclusions rest on per-scenario cells.
+
+\begin{table*}[t]
+\caption{Clean recovery (\%) per scenario with Wilson 95\% intervals, \nMain\ held-out seeds per cell. Rows below the first rule add ambiguous-evidence scenarios; below the second, imperfect-ledger scenarios. $\dagger$: set by the approver constant (about 85\% at $P(\text{approve harmful})=0.15$), so agreement among these cells is mechanical. $\ddagger$: fixed by the controller's rules (must enforce the registry, or no rule can fire). $\S$: the human model diagnoses with ground truth.}\label{tab:clean}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/clean_main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{heatmap_clean.pdf}
+\caption{Clean recovery rate (\%), every scenario and controller (point estimates; intervals in \texttt{results/summary.csv}). Vertical rules separate human, rule, governed-rule, loop and ablation groups. Symbols as in Table~\ref{tab:clean}.}\label{fig:heat}
+\end{figure*}
+
+\subsubsection{Against manual response}
+Where a fix can be automated the loop is much faster: dependency down \ttrEstDepUnavDecl~s versus \ttrEstDepUnavManual~s, drift \ttrEstDriftDecl~s versus \ttrEstDriftManual~s, correlated \ttrEstCorrDecl~s versus \ttrEstCorrManual~s (medians). Manual response without an audit leaves silent over-grants unresolved (policy scenario: \recEstPolicyMisManual\% recovered). A periodic audit closes this gap (Manual+audit \recEstPolicyMisManualAudit\% recovered, clean \cleanEstPolicyMisManualAudit\%), so the gap there was a missing detector, not human slowness. Because the human model diagnoses with ground truth, never acts on a lying probe and never enforces a stale registry, Manual+audit is cleaner than the loop in the stale-registry (\cleanEstStaleManualAudit\% versus \cleanEstStaleDecl\%), flaky-probe (\cleanEstFlakyManualAudit\% versus \cleanEstFlakyDecl\%) and loose-ledger scenarios. These three cells follow from the human model, and against them automation buys speed and not cleanliness.
+
+\subsubsection{Against the unguarded rule engines}
+Rules (R4) is harmed in most episodes of dependency down (clean \cleanEstDepUnavRules\%), resource exhaustion (\cleanEstResExhRules\%), partition (\cleanEstPartitionRules\%) and correlated faults (\cleanEstCorrRules\%). Without R4 most of that harm disappears (clean \cleanEstDepUnavRulesLite\%, \cleanEstPartitionRulesLite\%, \cleanEstCorrRulesLite\%), and the rule engine has the fastest median recovery where local evidence is clear (dependency down \ttrEstDepUnavRulesLite~s). The comparison that matters is therefore with rule engines that get the same layers.
+
+\subsection{RQ2: What do the layers and the loop's diagnosis add?}
+The supplement adds the layers to Rules one at a time (Fig.~\ref{fig:heat} shows the same cells). Table~\ref{tab:pairedclean} gives paired per-seed differences in clean recovery against the loop, and Table~\ref{tab:variants} with Fig.~\ref{fig:variants} compares the readiness-rule and blast-radius variants.
+
+\subsubsection{Backoff, settle timer and cap are what Rules lacks in clean scenarios}
+Rules+Env restarts a service a second time before telemetry has shown the first restart to have worked (false actions \faEstDepUnavRgEnv\ per run, clean \cleanEstDepUnavRgEnv\%); Rules+Guard removes this (clean \cleanEstDepUnavRgGuard\%). Rules without any layer does not show it because its 60~s cooldown is longer than a restart plus the 10~s scrape and delivery delay.
+
+\subsubsection{Rules+Gov matches the loop wherever local evidence exists}
+Over the ten scenarios other than the hung process, its paired difference from the loop lies between $\spanRgFullEstLo$ and $\spanRgFullEstHi$ points, with 95\% intervals within $\spanRgFullCiLo$ to $\spanRgFullCiHi$. Intervals that wide do not exclude differences of a few points. In the stale-registry and loose-ledger scenarios the agreement is mechanical ($\dagger$). Rules+Gov never recovers the hung process (\recEstHungRgFull\%, $\ddagger$), and that single scenario produces the pooled gap of $\gapcleanEstAllDeclRgFull$ points.
+
+\subsubsection{A plain readiness rule recovers the hung process and restarts symptoms elsewhere}
+Rules+Gov+R4 recovers all hung-process episodes with median TTR \ttrEstHungRgRdy~s, against \ttrEstHungDecl~s for the loop, which escalates the unexplained service to a human. Elsewhere it is harmed in \harmEstDepUnavRgRdy\% of dependency-down and \harmEstResExhRgRdy\% of resource-exhaustion episodes. The dependents of a crashed service are still unready when the root has been repaired; after six unready scrapes R4 restarts them, and because the default radius counts only ready services, such a restart has radius zero and skips approval.
+
+\subsubsection{A symptom-excluding readiness rule removes the loop's advantage}
+Rules+Gov+R4s differs from Rules+Gov+R4 in one test: it skips a service with an unready direct dependency. Its paired difference from the loop lies between $\spanAllRgRdySEstLo$ and $\spanAllRgRdySEstHi$ points in all eleven scenarios (intervals within $\spanAllRgRdySCiLo$ to $\spanAllRgRdySCiHi$). It recovers the hung process in \ttrEstHungRgRdyS~s (paired median difference \pdt{Hung}{RgRdyS}) with clean recovery \cleanEstHungRgRdyS\% against \cleanEstHungDecl\%, and its pooled clean recovery is \cleanEstAllRgRdyS\% against \cleanEstAllDecl\%. The one interval that excludes zero against it is the ledger-too-tight scenario, \pdc{EnvTight}{RgRdyS}. There, a human must fix the ledger, which takes a median \ttrEstEnvTightDecl~s; over that wait, occasional false-ready telemetry on the unready dependency defeats the two-of-three test and the rule restarts a symptom (seen in the audit trace of a held-out episode). The loop applies the same test but only escalates in that case. Loop+Iso, the loop's own extension for the hung process, reaches clean \cleanEstHungDeclIso\% in \ttrEstHungDeclIso~s. In this model, then, dependency-aware diagnosis is worth one exclusion test in a readiness rule, and the loop's partition inference and escalation earn nothing measurable.
+
+\subsubsection{Counting every dependent shifts harm to the approver and slows recovery}
+With a radius that counts every dependent, the restart of a large root becomes high impact. Rules+Gov+R4/all is harmed in \harmEstDepUnavRgRdyFb\% of dependency-down episodes instead of \harmEstDepUnavRgRdy\%, but its median TTR there rises from \ttrEstDepUnavRgRdy~s to \ttrEstDepUnavRgRdyFb~s and its false actions from \faEstDepUnavRgRdy\ to \faEstDepUnavRgRdyFb\ per run. Audit traces of development seeds show why: the root's restart now waits for approval, its small-radius dependents are restarted first, and those restarts induce no downtime because the dependents are already counterfactually unready. The lower harm therefore comes from the timing of the restarts and from an approver that rejects 85\% of harmful plans by assumption, not from better diagnosis. For the loop the same radius changes clean recovery by $\spanAllDeclFbEstLo$ to $\spanAllDeclFbEstHi$ points and costs time (dependency down \ttrEstDepUnavDeclFb~s against \ttrEstDepUnavDecl~s).
+
+\begin{table*}[t]
+\caption{Paired per-seed difference in clean recovery (percentage points, controller minus loop) with paired-bootstrap 95\% intervals below. Fault schedules are shared and noise streams are not, so the intervals include noise. An interval that includes zero does not show equality. Symbols as in Table~\ref{tab:clean}.}\label{tab:pairedclean}
+\centering\scriptsize
+\input{tables/paired_clean}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Readiness-rule and blast-radius variants: clean recovery (\%) and median TTR (s). Gov: Rules+Gov; +R4, +R4s, +R4/all: Rules+Gov with the named readiness rule. R4s skips a service with an unready dependency; /all counts every dependent in the blast radius. Largest Wilson half-width \wilsonHalf\ points. Symbols as in Table~\ref{tab:clean}.}\label{tab:variants}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/variants}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{variants.pdf}
+\caption{Clean recovery with Wilson 95\% intervals for the readiness-rule and blast-radius variants, per scenario.}\label{fig:variants}
+\end{figure*}
+
+
+\subsection{RQ3: Which layer prevents which harm?}
+Fig.~\ref{fig:abl} removes one switch from the loop at a time (table in the supplement). The gate (envelope, scope, approval) and the backoff mechanisms (timer, settle, cap, breakers) are not bundled.
+
+\subsubsection{Envelope (I1)}
+Without it, permission expansion appears in the stale-registry scenario (\permEstStaleNoEnv\ per run versus \permEstStaleDecl\ with it), because the approver sometimes accepts the over-grant. The envelope does not stop the stale endpoint (Rules+Guard is clean in \cleanEstStaleRgGuard\% there): a ledger constrains permissions, not endpoints.
+
+\subsubsection{Verification and rollback (I4)}
+Verification bounds how long harm lasts. Induced downtime in the stale scenario is \indEstStaleRgGuard\ service-seconds per run for Rules+Guard, which never verifies, and \indEstStaleRgVerify\ for Rules+Verify. Removing verification from the loop leaves \indEstStaleNoVerify. Removing rollback alone is a smaller change (clean \cleanEstStaleNoRollback\%).
+
+\subsubsection{Approval (I3)}
+Approval decides how often harm occurs: Rules+Verify, which has no approval, is harmed in every stale episode (clean \cleanEstStaleRgVerify\%), and the loop without approval reaches \cleanEstStaleNoAppr\%. With approval, the rate is the approver's.
+
+\subsubsection{Backoff, settle, cap, breakers (I5)}
+At the baseline restart duration and action failure probability, removing any one of the four changes pooled clean recovery by less than one point (no-backoff \cleanEstAllNoBackoff\%, no-settle \cleanEstAllNoSettle\%, no-cap \cleanEstAllNoCap\%, no-breaker \cleanEstAllNoBreaker\%, loop \cleanEstAllDecl\%); the retry cap never triggered in dependency-down episodes (\fm{DepUnav}{escalate:retry_cap} of \nMain). The backoff and settle timers are redundant at a 20~s restart. Removing all four together was not run. The sweeps show when each matters: the settle timer once a restart takes longer than about 40~s, and the cap and breakers only when actions fail often, where they \emph{cost} recovery.
+
+\subsubsection{Dependency awareness}
+Replacing it with a blind restart of every unready service reduces pooled clean recovery to \cleanEstAllNoDep\%. RQ2 shows that a single exclusion test recovers almost all of this.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{ablation.pdf}
+\caption{Ablations: clean recovery under a stale registry (left) and a lying probe (centre), and false actions per run in the correlated scenario (right), with 95\% intervals (Wilson for proportions, bootstrap for means).}\label{fig:abl}
+\end{figure*}
+
+\subsection{RQ4: Imperfect ledger and ambiguous evidence}
+\subsubsection{Ledger too tight}
+The ledger forbids a permission the service needs. Controllers with the envelope deny the fix, escalate, and wait for a human: the loop's median TTR is \ttrEstEnvTightDecl~s, against \ttrEstEnvTightRulesLite~s for Rules, which have no envelope and are right here. Clean recovery stays high (\cleanEstEnvTightDecl\%). The safe default costs time when the ledger is wrong, and escalation after a denial is the only route to recovery (the variant without escalation was not simulated).
+
+\subsubsection{Ledger too loose}
+The registry and the ledger both contain an unapproved admin permission, so the envelope no longer applies: the loop expands permissions in \permEstEnvLooseDecl\ operations per run (Rules+Gov \permEstEnvLooseRgFull), all of which pass through the approver. Zero permission expansion in the other scenarios is therefore a property of a correct ledger, not an empirical finding. A rollback that would have re-installed an over-grant was blocked by the envelope \rbBlockedTotal{} times across all \nRuns{} main runs (\rbblkEstAllDecl{} in the loop).
+
+\subsubsection{Flaky probe}
+A lying liveness probe harms every automated controller: clean recovery is \cleanEstFlakyDecl\% for the loop, \cleanEstFlakyRgRdyS\% for Rules+Gov+R4s, \cleanEstFlakyRgGuard\% for Rules+Guard and \cleanEstFlakyRulesLite\% for Rules (\faEstFlakyRulesLite\ false actions per run). The approval gate does not help for services with few dependents, whose restarts are below the blast threshold, and dependency-aware diagnosis does not help because the wrong evidence is local.
+
+\subsection{RQ5: Sensitivity to assumptions}\label{sec:sens}
+The supplementary sweep table summarises all \nSweeps\ sweeps; Fig.~\ref{fig:sweeps} plots six. The readiness-rule variants were added after the sweeps were defined and are not in them.
+
+\subsubsection{Approver error}
+Under a stale registry, the loop's clean recovery is \sw{pah}{0}{Stale}{Decl}{clean}\% with a perfect approver, \sw{pah}{0.05}{Stale}{Decl}{clean}\% at 0.05, \sw{pah}{0.15}{Stale}{Decl}{clean}\% at 0.15 (baseline), \sw{pah}{0.5}{Stale}{Decl}{clean}\% at 0.5 and \sw{pah}{1}{Stale}{Decl}{clean}\% when every harmful plan is approved. Without verification the harm lasts to the horizon (induced \sw{pah}{0.5}{Stale}{NoVerify}{ind} service-seconds per run at 0.5 versus \sw{pah}{0.5}{Stale}{Decl}{ind} with it). Any clean-recovery number for an approval-gated controller in this scenario is a function of an unfitted constant.
+
+\subsubsection{Human assumptions}
+At operator time scale 2, manual median TTR in the dependency-down scenario is \sw{hs}{2}{DepUnav}{Manual}{ttr}~s and the loop's \sw{hs}{2}{DepUnav}{Decl}{ttr}~s; in the correlated scenario \sw{hs}{2}{Corr}{Manual}{ttr}~s versus \sw{hs}{2}{Corr}{Decl}{ttr}~s. At scale 4 manual response often fails to recover within the horizon (dependency down: \sw{hs}{4}{DepUnav}{Manual}{rec}\% recovered). No crossover appears for dependency down, policy misconfiguration or correlated faults within 0.25--4. In the hung-process scenario the loop escalates, so its median TTR (\sw{hs}{1}{Hung}{Decl}{ttr}~s at scale 1) tracks manual response (\sw{hs}{1}{Hung}{Manual}{ttr}~s) at every scale. Slower approvers erode the gain in the policy scenario: at approval latency scale 4 the loop takes \sw{as}{4}{PolicyMis}{Decl}{ttr}~s (baseline \ttrEstPolicyMisDecl~s, manual \ttrEstPolicyMisManual~s). The other human parameters move manual medians and clean recovery within the ranges in the supplementary sweep table and do not reorder manual against automation. At a 3600~s audit period the audit adds nothing (\sw{ap}{3600}{PolicyMis}{ManualAudit}{rec}\% recovered); at 300~s it recovers \sw{ap}{300}{PolicyMis}{ManualAudit}{rec}\%.
+
+\subsubsection{Action durations, failures, debounce, telemetry}
+In the dependency-down scenario the loop stays at \sw{rs}{80}{DepUnav}{Decl}{clean}\% clean at an 80~s restart, whereas the no-settle ablation falls from \sw{rs}{20}{DepUnav}{NoSettle}{clean}\% at 20~s to \sw{rs}{80}{DepUnav}{NoSettle}{clean}\% at 80~s, and Rules (60~s cooldown) falls to \sw{rs}{80}{DepUnav}{RulesLite}{clean}\% because it restarts a service that is still restarting. At action failure probability 0.6 in the correlated scenario the loop recovers \sw{paf}{0.6}{Corr}{Decl}{rec}\% of episodes with median TTR \sw{paf}{0.6}{Corr}{Decl}{ttr}~s, and Rules \sw{paf}{0.6}{Corr}{RulesLite}{rec}\% with \sw{paf}{0.6}{Corr}{RulesLite}{ttr}~s; halting and escalating is the safe response to repeated failures and it is slower than retrying. In the telemetry-noise sweep the false-not-ready probability runs from 0 to 0.15 and the false-ready probability moves with it (twice the value, capped at 0.2), so the two are not separated. Across it the loop's clean recovery in dependency down changes from \sw{noise}{0}{DepUnav}{Decl}{clean}\% to \sw{noise}{0.15}{DepUnav}{Decl}{clean}\%, against \sw{noise}{0.15}{DepUnav}{NoDep}{clean}\% for the blind-restart ablation. Debounce 1 versus 4 in the flaky-probe scenario gives \sw{deb}{1}{Flaky}{Decl}{clean}\% and \sw{deb}{4}{Flaky}{Decl}{clean}\% clean.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{sweeps.pdf}
+\caption{Sensitivity sweeps (\nSweepSeeds\ seeds per point; 95\% bands). Top: operator time scale, approver error under a stale registry, telemetry noise. Bottom: restart duration, action failure probability, debounce.}\label{fig:sweeps}
+\end{figure*}
+
+\section{Failure Analysis}\label{sec:failures}
+Event counts from the loop's audit trace are in the supplement. Four of them change how the results should be read.
+
+\subsubsection{Approver error is the dominant residual harm in the stale scenarios}
+The approver denied the harmful change in \fm{Stale}{ev:approval_denied} of \nMain\ stale-registry episodes and approved it in \fm{Stale}{ev:approval_granted}; approved changes that executed were caught by verification (\fm{Stale}{verification_failed:harmful_action_caught}). The guard limits duration, not incidence.
+
+\subsubsection{Approvals are not free}
+In the policy scenario the loop requests \fm{PolicyMis}{ev:approval_requested} approvals over \nMain\ episodes and the approver denied \fm{PolicyMis}{ev:approval_denied} correct fixes, each of which halts the target and escalates. This is why Rules+Gov takes \ttrEstPolicyMisRgFull~s where Rules take \ttrEstPolicyMisRulesLite~s.
+
+\subsubsection{Partitions defeat verification}
+In the correlated scenario \fm{Corr}{verification_inconclusive:good_action_flagged} correct actions on remote-zone services stayed inconclusive for the whole deferral limit and were halted and escalated (I4). Under a partition the loop escalates after 300~s in \fm{Partition}{escalate:partition_persists} episodes, which cannot shorten the partition and adds human load.
+
+\subsubsection{Rollback}
+Rollback restored the pre-action value in \pctci{\rbsEstAllDecl}{\rbsLoAllDecl}{\rbsHiAllDecl} of \rbnEstAllDecl\ attempts (Wilson interval over attempts that cluster in runs). The rollback failure probability is an input of 5\%, so this interval says nothing about real rollback reliability. The incident of Section~\ref{sec:anchor} suggests that rollback duration and reliability can dominate; I did not sweep them.
+
+\section{Local Process Testbed}\label{sec:testbed}
+The simulator abstracts away processes, sockets and timing. To test whether the main mechanisms survive contact with real ones, I ran five of the controllers against a small testbed on one machine. These results are reported separately from the simulation and are never pooled with it.
+
+\subsubsection{Setup}
+Each of the 14 services is an operating-system process with an HTTP \texttt{/ready} endpoint bound to the loopback address. A service answers 200 when every dependency's \texttt{/ready} answers 200 within 0.3~s, which it checks every 0.2~s; the topology is the simulator's. The controllers are the simulator's own classes, unchanged (frozen hash \codeHash), driven by a wall-clock event loop with the simulator's interface. Every 0.5~s a scrape probes all 14 endpoints with a 0.3~s timeout. Liveness is process state as a supervisor sees it (running or exited), and a restart kills the process and starts it again on the same port. All time constants are the simulator's divided by ten. The three constants written as literals in the controller code were not scaled, so the retry cap, for example, still counts attempts per hour. Telemetry noise and action failure probabilities are zero, because the testbed has real ones. There is no human. Escalations are recorded and never acted on, and every approval is granted after 18~s (the scaled median), so the loop's numbers here cover its automated phase only. Four faults are injected 10~s into a 90~s episode on a service with at least three transitive dependents, drawn by seed so that every controller faces the same target:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Crash:} \texttt{SIGKILL}. The process is gone, so liveness is lost.
+\item \textbf{Hang:} \texttt{SIGSTOP}. The process exists but answers nothing, and its dependents see probe timeouts.
+\item \textbf{Slow dependency:} for 20~s a tier-0 service answers every request 1.0~s late. Its dependents time out and report unready, and the fault ends by itself.
+\item \textbf{Stale readiness:} \texttt{SIGUSR1} latches the service's readiness cache at ``not ready''. The service is alive and answers promptly with 503, and only a restart clears the latch.
+\end{itemize}
+A separate prober records every change in the set of unready services every 0.25~s. An episode has recovered when, after the fault has cleared (restart completed or delay ended), all 14 services stay ready for 10~s; otherwise TTR is censored at 80~s. A restart counts as false unless its target has an open crash, hang or stale-readiness fault, and an episode is clean if it recovered without a false restart. The controllers are no controller (a reference), Rules (R4), Rules+Gov+R4s, the loop and Loop+Iso. Development used seeds 0--2. After one change to the recovery definition (\nolinkurl{results/testbed/dev_log.md}), I froze the testbed code (hash \tbHashShort) and ran held-out seeds \tbSeedLo--\tbSeedHi: \nTbReps\ seeds, \nTbScen\ faults and \nTbCtl\ controllers, \nTbRuns\ episodes, five at a time on a \tbCpus-core laptop. No episode failed. Restarts took a median \tbRestartMedMs~ms of wall-clock time, a median scrape took \tbScrapeMedMs~ms, and the worst controller event ran \tbLagMaxMs~ms late.
+
+\begin{table*}[t]
+\caption{Local process testbed, \nTbReps\ held-out seeds per cell (measured, not simulated). Rec.: recovered episodes. Clean: recovered with no false restart, with the Wilson 95\% interval in percent. TTR: median with bootstrap 95\% interval, censored at 80~s ($^{c}$: most episodes censored). False restarts: mean per episode. Unready service-seconds from the fault to the end of the episode. Escal., Appr.: mean escalations and approval requests per episode. No human acts on an escalation.}\label{tab:testbed}
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/testbed_main}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{testbed_traces.pdf}
+\caption{Measured traces of held-out seed \tbSeedLo\ in the testbed: unready services seen by the independent prober (curves offset slightly for legibility) and restarts (ticks at the bottom, one row per controller).}\label{fig:testbed}
+\end{figure*}
+
+\subsubsection{Findings}
+Table~\ref{tab:testbed} and Fig.~\ref{fig:testbed} give the results. The supplement adds paired differences.
+
+\emph{Crash.} Every controller restarted only the crashed service and recovered in a median of about \tbTtrEstCrashDecl~s. Liveness is clear local evidence here, so diagnosis makes no difference, as in the simulation.
+
+\emph{Hang and stale readiness.} Neither fault gives local evidence: the process is alive. Rules+Gov+R4s restarted the faulted service after six scrapes and recovered every episode cleanly (hang \tbTtrEstHangRgRdyS~s, stale readiness \tbTtrEstStaleRgRdyS~s). Rules (R4) recovered as fast but also restarted dependents that were unready only because of the fault (\tbFrEstHangRules\ and \tbFrEstStaleRules\ false restarts per episode), so none of its episodes was clean. The loop never acted. It classified the service as unexplained and escalated it, and in the hang case the dependents' probe timeouts also opened its partition hypothesis. With no human to answer, no episode recovered. Loop+Iso recovered every episode once its approval arrived (\tbTtrEstHangDeclIso~s and \tbTtrEstStaleDeclIso~s). These are the simulation's hung-process mechanisms, reproduced with real processes: the excluding test suffices, the plain rule restarts symptoms, and the loop waits for a person.
+
+\emph{Slow dependency.} No controller changed recovery time, because the fault ended at 20~s regardless (no controller \tbTtrEstSlowNone~s). Rules+Gov+R4s restarted the slow tier-0 service once, failed verification because the service was still slow, halted and escalated (\tbFrEstSlowRgRdyS\ false restart per episode, clean in \tbCleanEstSlowRgRdyS\ of \nTbReps). Loop+Iso's approved restart of the same service ran only after the delay had ended, so it passed verification but was still not needed. Rules (R4) restarted the slow service and its dependents repeatedly (\tbFrEstSlowRules\ false restarts per episode). The loop held. Its partition hypothesis treated the timeouts as a possible network fault, and it was the only automated controller with a clean record here. The simulator has no slow-dependency fault, so this cost of the excluding rule did not appear in it. A root service that is slow but alive looks exactly like a hung one to a readiness rule, and a restart cannot fix it. Verification bounded the harm to one restart.
+
+\subsubsection{What the testbed does and does not show}
+The testbed runs the controllers' real decision code against real process deaths, stops, timeouts and latched readiness, and it reproduces the direction of the main simulated findings for restart-type faults. It is small: one host and loopback only, no network partition and no load, no configuration, policy or scale faults (so the envelope and rollback are never exercised), no human, a fixed approver, and restarts that take a fraction of a second rather than tens of seconds. With ten seeds a cell of 0 of 10 has a Wilson interval of 0--28\%, so the cells show which mechanism operates and in which direction, not rates. Host load during the parallel episodes caused readiness blips with no fault present, which the 10~s stability rule absorbs. The results say nothing about cloud infrastructure.
+
+\section{Discussion}\label{sec:discussion}
+\subsubsection{What each layer does}
+The envelope prevents permission expansion while the ledger is correct and has no effect on endpoints. Verification and rollback shorten harm but do not prevent it. Approval determines how often harm occurs, and in this model it is an approver with ground-truth labels and a fixed error rate. Backoff, settle timing and caps stop self-inflicted repeat actions when restarts are slow relative to telemetry and matter little otherwise; when actions fail often they trade recovery time for bounded behaviour.
+
+\subsubsection{Negative and conditional results}
+The loop's dependency-aware diagnosis gave no measurable benefit over a governed rule engine with a symptom-excluding readiness rule, and the loop was slower on the hung process because it escalates. A plain readiness rule is harmful because its restarts of unready symptoms bypass approval; counting every dependent in the blast radius reduces measured harm only by delaying the root fix and relying on the approver. The stale-registry advantage over unguarded rules holds by construction. The envelope's zero-expansion property does not survive a wrong ledger. A lying probe defeats every controller that trusts it. A human with ground-truth diagnosis is cleaner than the loop in three scenarios, which is also a property of the human model. Caps and breakers slow recovery when actions fail often.
+
+\subsubsection{Implication}
+A team that wants these safety properties could start from a governed rule engine and add a readiness rule that skips services with unready dependencies, and reserve heavier diagnosis for cases this model does not contain, such as correlated gray failures or load feedback. The testbed adds one such case: a slow but live root, where the readiness rule restarts a service that a restart cannot fix. That recommendation is a hypothesis for real systems, not a finding about them. Auditability is claimed only in the sense that every action leaves a trace record; I did not measure whether people can use the trace.
+
+\section{Threats to Validity and Development History}\label{sec:threats}
+\subsubsection{Construct}
+Metrics use simulator ground truth, including counterfactual readiness, which production must estimate. The approver and the human diagnoser use ground truth, which favours manual response and approval. Harm counts one induced second, and a restart of an already-unready service counts as no harm, which flatters the /all variant (RQ2).
+
+\subsubsection{Development history and degrees of freedom}\label{sec:history}
+The simulator and controllers were developed on seeds 0--\devSeedLast. The development grid is not shipped; \texttt{results/dev\_log.md} records the changes and \texttt{make dev} regenerates the grid. A first development pass on seeds 0--499 fixed two controller defects after I inspected failed runs: unbounded growth of the ``unexplained'' counters, and a verification predicate that was too strict. Its pre-fix numbers were not kept. Before the first freeze I made six changes on the development seeds. First, the rule engines were given the loop's scale-out target. Second, the envelope was separated from scope and approval, and the bundled ablations were split. Third, an envelope denial now escalates once to a human, added while designing the ledger-too-tight scenario. Fourth, rollbacks must stay inside the ledger, because one permission expansion in the blind-restart ablation was caused by a rollback re-installing an over-grant. Fifth, a human could not repair an endpoint error caused by an earlier action, because the repair was labelled not needed; on 100 development seeds Manual+audit recovered 93\% of drift episodes and Manual 91\% of correlated ones before the fix, and 100\% and 98\% after. These ``before'' numbers cannot be reproduced because that code was not kept. Sixth, the isolated-restart extension was added after the hung-process scenario showed escalation to be slow. No existing numeric constant was changed, and no rule baseline was tried and dropped.
+
+Two further changes came after held-out runs. After the first held-out run, Rules+Gov could not act on the hung process, so I added Rules+Gov+R4, froze the code a second time, checked the new controller on the development seeds only, and reran everything. After the second held-out run, I added Rules+Gov+R4s, Rules+Gov+R4/all and Loop/all, because the second run left open whether a symptom-aware readiness rule or a readiness-independent blast radius would close the gap. The exclusion test is the loop's own symptom test and R4's constant was kept. I checked the three controllers on the development seeds only, froze a third time, and reran the held-out grid and sweeps. Each set of controllers was appended last, so no earlier controller's random stream changed: the \nOldCtl\ first-run controllers' \nOldRows{} main-grid rows and the \nPrevCtl\ second-run controllers' \nPrevRows{} rows are byte-identical to those runs, and the sweep rows are unchanged (\texttt{results/first\_run.json}, \texttt{results/second\_run.json}, checked by tests). The held-out seeds had been seen before these controllers existed, so their cells are not an untouched test, although no rule or constant was tuned. The scenario set grew from 7 to 11 and the controller set from 8 to \nCtl, so the number of comparisons is large and no multiplicity correction is applied. Analysis and figure code was written after the first freeze and does not affect any run.
+
+\subsubsection{Internal}
+Controller noise streams are independent across controllers, so paired differences include noise. Several paired TTR intervals are degenerate because TTR is discrete and deterministic in the median. I designed scenarios 8--11, the extension and the readiness variants after seeing weaknesses of the loop or of earlier baselines.
+
+\subsubsection{External}
+One fixed 14-service topology with one failure-domain boundary, independent faults with simple effects, assumed action durations, one public incident for timing, no production traces. The local testbed (Section~\ref{sec:testbed}) checks the restart mechanisms on real processes on one host only. The simulator has no load feedback, so metastable failures cannot occur, and gray failure appears only as the hung process and the lying probe. Rollback failure probability and blast thresholds were not swept, and the readiness variants are not in the sweeps. The conclusions describe a model, not a deployed system. A replay of recorded incident traces would be the next step.
+
+\subsubsection{Statistical}
+Intervals reflect seed variation only. Rare events (rollback blocked by the envelope, retry caps) have few observations.
+
+\section{Reproducibility and Data Availability}\label{sec:repro}
+\ifanonymous The study package (link withheld for review and provided to the editor) \else The study package, in directory \texttt{studies/03-self-healing-cloud} of \url{https://github.com/rahulkurpad/research-artifacts}, \fi contains the simulator, the local testbed, tests, raw per-run outputs and testbed traces, summaries with intervals, audit traces, the freeze records and the manuscript source. \texttt{make reproduce} builds an environment from a hash-locked requirements file, runs the tests, reruns every experiment and the testbed on their held-out seeds (each refuses to run if its frozen code has changed), regenerates tables, figures and number macros, runs an exposure scan, and rebuilds the PDF if tectonic 0.17.0 is installed. The full experiment run took about 30 minutes on a loaded 10-core machine. Simulation results are deterministic for given seeds. Testbed times are wall-clock measurements on one host and vary between reruns. The numbers in this paper were produced with Python \pyver, NumPy \numpyver, SciPy \scipyver and Matplotlib \mplver, frozen code hash \codeHash\ldots. Every number in the text, tables and figures comes from the CSV files through generated macros. Code is Apache-2.0 and data are CC BY 4.0.
+
+The tests cover each invariant. I1 is checked including rollbacks; I2 for single targets, the blast limit and the rate limit; I3 for prior approval of high-impact actions; I4 for the absence of automated actions after a failed verification and for rollback being blocked outside the ledger; I5 for attempt caps and spacing under a 90\% action failure rate. Further tests check that each ablation and variant changes exactly one switch, that the excluding rule never restarts a service other than the crashed root in dependency-down episodes, that held-out seeds do not overlap development seeds, and that released results match the frozen code hash and the earlier runs.
+
+\section{Conclusion}
+In this simulation, a rule engine with the same envelope, backoff, verification, rollback and approval layers, plus a readiness rule that skips services with unready dependencies, matches a dependency-aware loop in clean recovery in all eleven scenarios (paired differences $\spanAllRgRdySEstLo$ to $\spanAllRgRdySEstHi$ points) and recovers a hung process faster. The layers differ in what they do: the envelope prevents permission expansion only while its ledger is right, verification and rollback bound how long harm lasts, and the approver sets how often it occurs. A readiness rule without the exclusion is harmful, and a fully counted blast radius moves that harm onto the approver rather than removing it. The results depend on assumed operator and approver behaviour and, for the stale-registry scenario, on an unfitted constant, and they do not show safety on real infrastructure. A local testbed of real processes reproduces the restart mechanisms and adds one cost of the excluding rule (a slow but live root), on one host only. The next steps are a multi-host testbed with network faults and a human in the loop, a replay of recorded incidents, sweeps of the readiness variants, a learned diagnoser inside the same layers, and an evaluation of rollback reliability.
+
+\section*{Acknowledgment}
+An AI coding assistant, Kiro, was used throughout this work. It generated the simulator, testbed, experiment and analysis code, tests, and figures (all sections), and produced first drafts of the manuscript text in every section, which \ifanonymous the author \else I \fi revised. The research questions, scenario and controller choices, and the decisions on what to report were the author's. All numbers are generated by the released code from the released raw outputs, and references with identifiers were checked against Crossref or by fetching the cited page. The author takes full responsibility for the content. \draftonly{The manuscript has not been submitted for review.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

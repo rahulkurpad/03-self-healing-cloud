@@ -1,0 +1,6 @@
+{
+ "note": "Record of the second held-out run, before the controllers rg_full_r4s, rg_full_r4_fb and decl_fb were added. The shipped raw_runs.csv with the rows of those three controllers removed must hash to raw_runs_sha256 below, and the shipped sweeps_raw.csv must hash to sweeps_raw_sha256.",
+ "code_sha256": "f3f021fba573dcd5bf51797105e825a57d609da298e2f813acd663e8c04b1349",
+ "raw_runs_sha256": "ad2af8a7ee7f149d064f22d88ac94be5f207b03337c9328c73d510be8472ab03",
+ "sweeps_raw_sha256": "a96a71ec31e233c12d4986886ddf0bfec9120e2008d999cc8466fa2f8ce7448f"
+}

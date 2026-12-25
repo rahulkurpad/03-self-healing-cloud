@@ -1,0 +1,27 @@
+\begin{tabular}{@{}p{0.58\columnwidth}p{0.36\columnwidth}@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Horizon / first fault & 3600 s / 120 s \\
+Scrape interval / delivery delay & 5 s / 5 s \\
+Readiness flip prob. (FP / FN) & 0.01 / 0.02 \\
+Liveness-probe lie prob. (flaky probe) & 0.5 \\
+Debounce (consecutive obs.) & 2 \\
+Action durations (restart/config/policy/scale) & 20/10/15/30 s \\
+Action / rollback failure prob. & 0.05 / 0.05 \\
+Verification window & 30 s (+20 deferrals of 30 s) \\
+Backoff base / factor / jitter / retry cap & 30 s / 2 / $\pm$0.2 / 3 \\
+Blast radius auto / hard limit & 4 / 10 services \\
+Rate limit & 6 actions per 300 s \\
+Partition hold before escalation & 300 s \\
+Unexplained-unready: escalate / isolated restart & 6 / 4 obs. \\
+Rule baseline: unready obs.\ / cooldown & 6 / 60 s \\
+Alert after consecutive bad obs. & 3 \\
+Compliance-audit period (Manual+audit) & 900 s \\
+Operator ack / diagnosis / fix (median, $\sigma$) & 120/300/180 s; 0.6/0.6/0.5 \\
+Operator root-first / wrong-action / human-error prob. & 0.7 / 0.3 / 0.03 \\
+Partition recognised by operator & 0.8 \\
+Approver latency (median, $\sigma$) & 180 s, 0.5 \\
+Approve correct / harmful plan prob. & 0.95 / 0.15 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,131 @@
+\documentclass[journal,onecolumn]{IEEEtran}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\input{generated/numbers}
+\input{generated/testbed_numbers}
+\newcommand{\fm}[2]{\csname fm:#1:#2\endcsname}
+\graphicspath{{figures/}}
+\newif\ifsubmission
+\submissionfalse
+\newif\ifanonymous
+\anonymousfalse
+\InputIfFileExists{switches.tex}{}{}
+
+\begin{document}
+\title{Supplement: Safety Layers for Automated Cloud Remediation}
+\ifanonymous\author{Anonymous Author(s)}\else\author{Rahul Kurpad, rahul.kurpad@gmail.com}\fi
+\maketitle
+
+\section{Controller definitions}
+\begin{table}[H]
+\centering\scriptsize
+\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
+\toprule
+Controller & Definition \\
+\midrule
+Manual & Alert-driven serial responder; healthy-looking drift raises no alert \\
+Manual+audit & Manual plus a periodic compliance scan \\
+Rules (R4) & Rules R1--R3 plus readiness restart R4; no safety layers \\
+Rules & Rules R1--R3 without R4; no safety layers \\
+Rules+Env & Rules with the permission envelope \\
+Rules+Guard & Rules+Env with scope, rate limit, backoff, settle timer, retry cap and breakers \\
+Rules+Verify & Rules+Guard with verification, halt, escalation and rollback \\
+Rules+Gov & Rules+Verify with approval and local-evidence diagnosis \\
+Rules+Gov+R4 & Rules+Gov plus readiness restart R4 (restart after six consecutive unready observations) \\
+Rules+Gov+R4s & Rules+Gov+R4, but R4 skips a service with a direct dependency unready in two of the last three observations \\
+Rules+Gov+R4/all & Rules+Gov+R4 with a blast radius that counts the target and all transitive dependents, ready or not \\
+Loop & Dependency-aware diagnosis plus all safety layers \\
+Loop+Iso & Loop plus approval-gated restart of an isolated unexplained service \\
+Loop/all & Loop with the blast radius of Rules+Gov+R4/all \\
+Ablations & Loop with one safety switch removed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Simulation parameters}
+\begin{table}[H]
+\centering\scriptsize
+\input{tables/params}
+\end{table}
+
+\section{Sensitivity sweep ranges}
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/sweep_ranges}}
+\end{table}
+
+\section{Layers added to the rule engine}
+Clean recovery (\%) as layers are added to the rule engine (left to right), then the readiness-rule variants and the loop. Point estimates; last two rows are descriptive scenario means. $\dagger$: set by the approver constant; $\ddagger$: fixed by the controller's rules.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/ladder}}
+\end{table}
+
+\section{Single-factor ablations}
+Clean recovery (\%) for the loop and single-factor ablations. Point estimates; the largest Wilson half-width is \wilsonHalf\ points. $\dagger$: set by the approver constant; $\ddagger$: fixed by the controller's rules.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/ablation}}
+\end{table}
+
+\section{Descriptive scenario-mix summary}
+Means over all \nScen\ scenarios with equal weight. Ranges are across scenarios or when one scenario is dropped; they are not confidence intervals.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/pooled}}
+\end{table}
+
+\section{Median time to recover}
+Median TTR in seconds with bootstrap 95\% intervals over \nMain\ held-out seeds. Cells where no actionable fault exists are omitted. Unrecovered episodes are censored at 3480~s, so a median near 3480 means most episodes did not recover.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/ttr_main}}
+\end{table}
+
+\section{Paired differences in median TTR}
+Median of per-seed differences (controller $-$ loop) with paired-bootstrap 95\% intervals; negative values mean the other controller is faster. Fault schedules are shared, controller noise is not. Degenerate intervals reflect deterministic outcomes.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/paired}}
+\end{table}
+
+\section{Rules with and without the readiness-restart rule}
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/rules_lite}}
+\end{table}
+
+\section{False actions and induced downtime}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{false_actions.pdf}
+\caption{False actions per run (left) and controller-induced downtime (right) by scenario with 95\% bootstrap intervals; symmetric-log axes.}
+\end{figure}
+
+\section{Time to recover, distributions}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ecdf_ttr.pdf}
+\caption{Empirical distribution of time to recover for scenarios with an actionable fault (log scale; \nMain\ seeds per curve). Steps at the right edge are censored runs.}
+\end{figure}
+
+\section{Failure and guard events of the loop}
+Counts from the loop's audit trace over \nMain\ episodes per scenario. ``Harmful caught'': verification failed on an action the simulator labelled not needed. ``Good flagged'': verification failed on a needed action.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/failure}}
+\end{table}
+
+\section{Local process testbed: paired differences}
+Measured on real processes (main paper, Section~VII), \nTbReps\ held-out seeds per cell. Every controller faces the same faulted service on a given seed. Median (TTR) or mean (false restarts, unready service-seconds) of per-seed differences, with paired-bootstrap 95\% intervals; faster/slower counts seeds that differ by more than 0.5~s. Censored TTR (80~s) enters the differences as 80.
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/testbed_paired}}
+\end{table}
+Testbed code hash \tbHashShort\ldots; held-out seeds \tbSeedLo--\tbSeedHi; development seeds 0--2 (not shipped). Run on \tbStarted\ with five episodes in parallel on \tbCpus\ cores. Per-episode traces, the controller audit logs and \texttt{runs.csv} are in \texttt{results/testbed/}.
+
+\section{Seeds}
+Development seeds 0--\devSeedLast{} (the development grid is not shipped); held-out main seeds \mainSeedLo--\mainSeedHi; sweep seeds \sweepSeedLo--\sweepSeedHi. Frozen code hash \codeHash\ldots.
+\end{document}

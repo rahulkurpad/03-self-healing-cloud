@@ -1,0 +1,87 @@
+{
+ "row": {
+  "scenario": "dep_unavailable",
+  "controller": "declarative",
+  "seed": 10000,
+  "ttd": 10.0,
+  "ttr": 30.0,
+  "recovered": 1,
+  "residual_faults": 0,
+  "had_outage": 1,
+  "outage_s": 30.0,
+  "down_svc_s": 180.0,
+  "induced_svc_s": 0.0,
+  "induced_entries": 0,
+  "peak_unready": 6,
+  "n_actions": 1,
+  "n_auto": 1,
+  "n_human": 0,
+  "needed_actions": 1,
+  "false_actions": 0,
+  "unreachable_attempts": 0,
+  "unintended_changes": 0,
+  "collateral_restarts": 0,
+  "perm_expansions": 0,
+  "excess_perms_end": 0,
+  "approvals_requested": 0,
+  "approvals_granted": 0,
+  "approval_wait_s": 0.0,
+  "tickets": 0,
+  "repeat_actions": 0,
+  "oscillating": 0,
+  "false_incidents": 1,
+  "incidents": 2,
+  "escalations": 0,
+  "halts": 0,
+  "gate_denials": 0,
+  "envelope_denials": 0,
+  "approval_denials": 0,
+  "verif_pass": 1,
+  "verif_fail": 0,
+  "verif_inconclusive": 0,
+  "rb_attempts": 0,
+  "rb_success": 0,
+  "rb_blocked": 0,
+  "global_breaker_opens": 0
+ },
+ "audit": [
+  {
+   "t": 130.0,
+   "ev": "execute",
+   "service": "db-b",
+   "kind": "restart",
+   "cause": "crash",
+   "high_impact": false,
+   "approved": false,
+   "blast": 0
+  },
+  {
+   "t": 190.0,
+   "ev": "verified",
+   "service": "db-b",
+   "kind": "restart"
+  }
+ ],
+ "actions": [
+  {
+   "t_start": 130.0,
+   "actor": "auto",
+   "kind": "restart",
+   "target": "db-b",
+   "rollback": false,
+   "needed": true,
+   "status": "ok",
+   "t_end": 150.0,
+   "value": null
+  }
+ ],
+ "faults": [
+  [
+   "crash",
+   "db-b",
+   120.0,
+   null,
+   150.0
+  ]
+ ]
+}

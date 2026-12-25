@@ -1,0 +1,1 @@
+{"scenario":"stale_ready","controller":"none","seed":30005,"fault":{"kind":"stale_ready","target":"cache","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.003},"oracle":[[0.028,[]],[10.031,["cache","catalog"]],[10.289,["api-gw","cache","catalog","search","web"]]],"actions":[],"audit":[],"escalations":[]}

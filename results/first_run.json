@@ -1,0 +1,6 @@
+{
+ "note": "Record of the first held-out run, before the controller rg_full_r4 was added. The shipped raw_runs.csv with the rg_full_r4 rows removed must hash to raw_runs_sha256 below, and the shipped sweeps_raw.csv must hash to sweeps_raw_sha256.",
+ "code_sha256": "07563e8038850b1fda99c42eb375680920069228f7d54232516c780802e96172",
+ "raw_runs_sha256": "fb1bc6ed2100ce272e5c035f77cc733297d0cc8776b0a113c096c585fea75d95",
+ "sweeps_raw_sha256": "a96a71ec31e233c12d4986886ddf0bfec9120e2008d999cc8466fa2f8ce7448f"
+}

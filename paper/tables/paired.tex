@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & Manual $-$ Loop & Manual+audit $-$ Loop & Rules $-$ Loop & Rules+Gov $-$ Loop \\
+\midrule
+Dependency down & 716 [692, 744] & 721 [691, 742] & 0 [0, 0] & 0 [0, 0] \\
+Policy misconfig. & 630 [594, 689] & 613 [583, 667] & -191 [-204, -185] & -4 [-20, 20] \\
+Resource exhaustion & 705 [668, 737] & 710 [677, 734] & 0 [0, 0] & 0 [0, 0] \\
+Config drift & 680 [662, 711] & 704 [680, 732] & 0 [0, 0] & 0 [0, 0] \\
+Network partition & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] \\
+Correlated (3 faults) & 1167 [1112, 1226] & 1183 [1099, 1243] & 0 [-44, 0] & 0 [0, 0] \\
+Hung process & -11 [-30, 35] & -7 [-44, 23] & 2755 [2725, 2788] & 2755 [2725, 2788] \\
+Ledger too tight & 7 [-30, 48] & 49 [15, 90] & -663 [-684, -637] & 32 [-14, 64] \\
+\bottomrule
+\end{tabular}

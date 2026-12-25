@@ -1,0 +1,1 @@
+{"scenario":"crash","controller":"none","seed":30003,"fault":{"kind":"crash","target":"db-b","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.001},"oracle":[[0.108,[]],[10.135,["db-b","orders"]],[10.395,["api-gw","checkout","db-b","orders","payments","web"]]],"actions":[],"audit":[],"escalations":[]}

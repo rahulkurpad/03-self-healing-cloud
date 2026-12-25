@@ -1,0 +1,1 @@
+{"scenario":"crash","controller":"none","seed":30006,"fault":{"kind":"crash","target":"cache","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.002},"oracle":[[0.022,[]],[10.24,["cache","catalog","search"]],[10.499,["api-gw","cache","catalog","search","web"]]],"actions":[],"audit":[],"escalations":[]}

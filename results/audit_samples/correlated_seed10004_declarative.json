@@ -1,0 +1,215 @@
+{
+ "row": {
+  "scenario": "correlated",
+  "controller": "declarative",
+  "seed": 10004,
+  "ttd": 10.0,
+  "ttr": 599.851347750138,
+  "recovered": 1,
+  "residual_faults": 0,
+  "had_outage": 1,
+  "outage_s": 599.851347750138,
+  "down_svc_s": 2922.7929850415467,
+  "induced_svc_s": 0.0,
+  "induced_entries": 0,
+  "peak_unready": 9,
+  "n_actions": 3,
+  "n_auto": 3,
+  "n_human": 0,
+  "needed_actions": 3,
+  "false_actions": 0,
+  "unreachable_attempts": 0,
+  "unintended_changes": 0,
+  "collateral_restarts": 0,
+  "perm_expansions": 0,
+  "excess_perms_end": 0,
+  "approvals_requested": 2,
+  "approvals_granted": 2,
+  "approval_wait_s": 493.9362881513125,
+  "tickets": 0,
+  "repeat_actions": 1,
+  "oscillating": 0,
+  "false_incidents": 2,
+  "incidents": 14,
+  "escalations": 0,
+  "halts": 0,
+  "gate_denials": 0,
+  "envelope_denials": 0,
+  "approval_denials": 0,
+  "verif_pass": 2,
+  "verif_fail": 0,
+  "verif_inconclusive": 0,
+  "rb_attempts": 0,
+  "rb_success": 0,
+  "rb_blocked": 0,
+  "global_breaker_opens": 0
+ },
+ "audit": [
+  {
+   "t": 130.0,
+   "ev": "partition_hypothesis",
+   "missing": [
+    "db-b",
+    "idp",
+    "orders",
+    "payments",
+    "queue",
+    "search"
+   ],
+   "timeouts": [
+    "api-gw",
+    "auth",
+    "checkout",
+    "inventory"
+   ]
+  },
+  {
+   "t": 155.0,
+   "ev": "approval_requested",
+   "service": "web",
+   "kind": "policy",
+   "blast": 0
+  },
+  {
+   "t": 395.0,
+   "ev": "partition_cleared"
+  },
+  {
+   "t": 395.0,
+   "ev": "execute",
+   "service": "idp",
+   "kind": "scale",
+   "cause": "exhaust",
+   "high_impact": false,
+   "approved": false,
+   "blast": 0
+  },
+  {
+   "t": 429.085,
+   "ev": "approval_granted",
+   "service": "web",
+   "kind": "policy"
+  },
+  {
+   "t": 429.085,
+   "ev": "execute",
+   "service": "web",
+   "kind": "policy",
+   "cause": "policy",
+   "high_impact": true,
+   "approved": true,
+   "blast": 0
+  },
+  {
+   "t": 444.085,
+   "ev": "exec_failed",
+   "service": "web",
+   "status": "failed"
+  },
+  {
+   "t": 465.0,
+   "ev": "verified",
+   "service": "idp",
+   "kind": "scale"
+  },
+  {
+   "t": 485.0,
+   "ev": "approval_requested",
+   "service": "web",
+   "kind": "policy",
+   "blast": 0
+  },
+  {
+   "t": 704.851,
+   "ev": "approval_granted",
+   "service": "web",
+   "kind": "policy"
+  },
+  {
+   "t": 704.851,
+   "ev": "execute",
+   "service": "web",
+   "kind": "policy",
+   "cause": "policy",
+   "high_impact": true,
+   "approved": true,
+   "blast": 0
+  },
+  {
+   "t": 759.851,
+   "ev": "verified",
+   "service": "web",
+   "kind": "policy"
+  }
+ ],
+ "actions": [
+  {
+   "t_start": 395.0,
+   "actor": "auto",
+   "kind": "scale",
+   "target": "idp",
+   "rollback": false,
+   "needed": true,
+   "status": "ok",
+   "t_end": 425.0,
+   "value": 4
+  },
+  {
+   "t_start": 429.08494040117455,
+   "actor": "auto",
+   "kind": "policy",
+   "target": "web",
+   "rollback": false,
+   "needed": true,
+   "status": "failed",
+   "t_end": 444.08494040117455,
+   "value": [
+    "cfg:read",
+    "invoke:api-gw",
+    "invoke:checkout",
+    "log:write",
+    "net:egress"
+   ]
+  },
+  {
+   "t_start": 704.851347750138,
+   "actor": "auto",
+   "kind": "policy",
+   "target": "web",
+   "rollback": false,
+   "needed": true,
+   "status": "ok",
+   "t_end": 719.851347750138,
+   "value": [
+    "cfg:read",
+    "invoke:api-gw",
+    "invoke:checkout",
+    "log:write",
+    "net:egress"
+   ]
+  }
+ ],
+ "faults": [
+  [
+   "partition",
+   null,
+   120.0,
+   384.3461139673844,
+   384.3461139673844
+  ],
+  [
+   "policy_deny",
+   "web",
+   142.58048875281926,
+   null,
+   719.851347750138
+  ],
+  [
+   "exhaust",
+   "idp",
+   155.7505906433608,
+   1347.200157644754,
+   425.0
+  ]
+ ]
+}

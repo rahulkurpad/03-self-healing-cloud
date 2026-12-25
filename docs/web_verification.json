@@ -1,0 +1,85 @@
+{
+ "k8scontrollers": {
+  "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
+  "status": 200,
+  "title": "Controllers | Kubernetes",
+  "sha256": "fdcd4d18613f2e857cfa738d0b7d77f2855e4ef2a4e435cf7f3ba85f4e1f72f7",
+  "bytes": 517653,
+  "retrieved": "2026-12-24"
+ },
+ "opadocs": {
+  "url": "https://www.openpolicyagent.org/docs/latest/policy-language/",
+  "status": 200,
+  "title": "Policy Language | Open Policy Agent",
+  "sha256": "0318db3e21e53fd42bf3c70f78be83b714a5dac620b86fc982e7db5efcd6c2fe",
+  "bytes": 837981,
+  "retrieved": "2026-12-24",
+  "note": "Undated documentation page; year in the bib entry is the access year."
+ },
+ "fowlercb": {
+  "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+  "status": 200,
+  "title": "Circuit Breaker",
+  "sha256": "73239948ec03887430a4d139e384e94bc640fec894fb1dce53b56abe579c5da4",
+  "bytes": 22433,
+  "retrieved": "2026-12-24"
+ },
+ "sredoc": {
+  "url": "https://sre.google/sre-book/introduction/",
+  "status": 200,
+  "title": "Google SRE - IT Service Management: Automate Operations",
+  "sha256": "276ea6ea9a759eeb585db5a0568b6159fbe834fc8065d90c4de2597ba97e75ca",
+  "bytes": 67283,
+  "retrieved": "2026-12-24",
+  "note": "The HTML title tag now reads differently; the page body is the Introduction chapter by B. Treynor Sloss (checked by reading the h1 headings and author line)."
+ },
+ "cloudflare2019": {
+  "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+  "status": 200,
+  "title": "Details of the Cloudflare outage on July 2, 2019 | Cloudflare Blog",
+  "sha256": "f0058d7a5d7acf903dbeddac925d06dfad0314d8ce6c2890cfbcb6223677efe0",
+  "bytes": 380705,
+  "retrieved": "2026-12-24"
+ },
+ "sun2022": {
+  "url": "https://www.usenix.org/conference/osdi22/presentation/sun",
+  "status": 200,
+  "title": "Automatic Reliability Testing For Cluster Management Controllers | USENIX",
+  "sha256": "89ceff9659807c0dad8ffce570c423b655a226912115dfb1f25a24335cf923ae",
+  "bytes": 40445,
+  "retrieved": "2026-12-24"
+ },
+ "sun2024": {
+  "url": "https://www.usenix.org/conference/osdi24/presentation/sun-xudong",
+  "status": 200,
+  "title": "Anvil: Verifying Liveness of Cluster Management Controllers | USENIX",
+  "sha256": "59cc555635566259de874049a781060cdc2e4f308164231dd3eb3d058f091cec",
+  "bytes": 41573,
+  "retrieved": "2026-12-24"
+ },
+ "li2020": {
+  "url": "https://www.usenix.org/conference/nsdi20/presentation/li",
+  "status": 200,
+  "title": "Gandalf: An Intelligent, End-To-End Analytics Service for Safe Deployment in Large-Scale Cloud Infrastructure | USENIX",
+  "sha256": "ab50c310171849cd0447a9f4c5ded04297e59b0332f1b8ad4246012cfeaafb09",
+  "bytes": 38830,
+  "retrieved": "2026-12-24"
+ },
+ "huang2022": {
+  "url": "https://www.usenix.org/conference/osdi22/presentation/huang-lexiang",
+  "status": 200,
+  "title": "Metastable Failures in the Wild | USENIX",
+  "sha256": "011fb6e82ec4ac4a40c994654e3491efe41f4864224cea73f14c89fb17645362",
+  "bytes": 40289,
+  "retrieved": "2026-12-24"
+ },
+ "sreautomation": {
+  "url": "https://sre.google/sre-book/automation-at-google/",
+  "status": 200,
+  "title": "Google SRE - Google Automation For Reliability",
+  "sha256": "65d280af3317a82af7f20a2101b66785064c57c56e2af1b9492a9da08ae5228e",
+  "bytes": 91643,
+  "retrieved": "2026-12-24",
+  "note": "The HTML title tag differs from the chapter title; the page body is the chapter 'The Evolution of Automation at Google' (checked by reading the text). Author names are not shown in the fetched text, so the bib entry uses a corporate author."
+ }
+}

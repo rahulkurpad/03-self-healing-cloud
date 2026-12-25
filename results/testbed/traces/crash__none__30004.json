@@ -1,0 +1,1 @@
+{"scenario":"crash","controller":"none","seed":30004,"fault":{"kind":"crash","target":"idp","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.001},"oracle":[[0.036,[]],[10.228,["auth","idp","payments"]],[10.478,["api-gw","auth","checkout","idp","orders","payments","web"]]],"actions":[],"audit":[],"escalations":[]}

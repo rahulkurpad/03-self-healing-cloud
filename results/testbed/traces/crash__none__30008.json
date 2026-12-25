@@ -1,0 +1,1 @@
+{"scenario":"crash","controller":"none","seed":30008,"fault":{"kind":"crash","target":"auth","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.004},"oracle":[[0.037,[]],[10.013,["auth"]],[10.273,["api-gw","auth","checkout","orders","payments","web"]]],"actions":[],"audit":[],"escalations":[]}

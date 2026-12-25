@@ -1,0 +1,1 @@
+{"scenario":"hang","controller":"none","seed":30004,"fault":{"kind":"hang","target":"orders","t_start":10.0,"t_end":null,"injected":true,"cleared_at":null,"t_injected":10.005},"oracle":[[0.031,[]],[10.246,["orders"]],[10.552,["api-gw","checkout","orders","web"]]],"actions":[],"audit":[],"escalations":[]}

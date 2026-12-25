@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Scenario & Appr.\ denied & Partition esc. & Envelope esc. & Envelope denial & Harmful caught & Good flagged & Inconclusive & Exec.\ failed & Breaker open & Retry cap & Unexplained esc. \\
+\midrule
+Dependency down & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 17 & 0 & 0 & 0 \\
+Policy misconfig. & 35 & 0 & 0 & 0 & 0 & 0 & 0 & 28 & 2 & 0 & 0 \\
+Resource exhaustion & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 23 & 1 & 0 & 0 \\
+Config drift & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 14 & 0 & 0 & 0 \\
+Network partition & 0 & 361 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+Stale desired state & 426 & 0 & 500 & 500 & 74 & 0 & 0 & 4 & 0 & 0 & 0 \\
+Correlated (3 faults) & 14 & 235 & 0 & 0 & 0 & 0 & 25 & 97 & 1 & 0 & 0 \\
+Hung process & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 500 \\
+Flaky liveness probe & 251 & 0 & 0 & 0 & 1 & 0 & 0 & 41 & 0 & 248 & 0 \\
+Ledger too tight & 0 & 0 & 500 & 500 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+Ledger too loose & 498 & 0 & 0 & 0 & 2 & 0 & 0 & 3 & 0 & 0 & 2 \\
+\bottomrule
+\end{tabular}

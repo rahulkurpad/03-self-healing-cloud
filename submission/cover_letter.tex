@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\begin{document}
+
+Rahul Kurpad\\
+Independent researcher\\
+rahul.kurpad@gmail.com \quad ORCID 0009-0007-1478-9881
+
+\bigskip
+To the Editor-in-Chief,\\
+\textit{IEEE Transactions on Network and Service Management}
+
+\bigskip
+Dear Editor,
+
+I submit the manuscript ``Safety Layers for Automated Cloud Remediation: A Seeded Simulation Study with Negative Results'' for consideration as a regular paper.
+
+The paper asks which safety layers in automated remediation prevent which harms: a permission envelope kept in a ledger separate from the desired-state registry, verification of each action, ledger-bounded rollback, approval, and backoff with caps and breakers. It compares a dependency-aware reconciliation loop with rule engines that receive the same layers one at a time, with human baselines, and with single-factor ablations, across eleven fault scenarios that include a stale registry, a ledger that is wrong in either direction, a hung process and a lying liveness probe.
+
+The main result is negative for the loop. A governed rule engine whose readiness-restart rule skips services with an unready dependency matches the loop's clean recovery in all eleven scenarios and recovers a hung process faster. Each layer's guarantee also fails when its assumption fails: the envelope with a loose ledger, approval with an approver who errs, and every automated controller with a lying probe. I think these results fit the journal's scope in fault and automated service management, and they give practitioners a concrete reason to prefer simple governed rules over heavier diagnosis until real traces show otherwise.
+
+The main evaluation is a discrete-event simulation, and the paper says so in its title and limits its claims to the model. A separate local testbed runs five of the controllers, with unchanged code, against 14 real processes under four injected faults (crash, hang, slow dependency, stale readiness). It reproduces the restart mechanisms behind the main result and shows one cost the simulation lacks. Its results are reported apart from the simulation and are limited to one host. Results are per scenario on held-out seeds with Wilson and paired-bootstrap intervals, cells that follow from construction are marked, and every change made after seeing development or held-out results is recorded in the paper. Code, raw data and the scripts that generate every number, table and figure are released under open licenses.
+
+The manuscript has not been published and is not under review elsewhere. There is no related prior publication by the author. The work received no funding, and I have no competing interests to declare. An AI coding assistant was used for code and draft text, as disclosed in the Acknowledgment in line with IEEE policy; I reviewed and revised all content and take responsibility for it.
+
+The main paper is 14 pages in the IEEE two-column format, with a 5-page supplement.
+
+Thank you for considering this submission.
+
+\bigskip
+Sincerely,\\
+Rahul Kurpad
+
+\end{document}

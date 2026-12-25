@@ -1,0 +1,93 @@
+{
+ "row": {
+  "scenario": "stale_desired",
+  "controller": "declarative",
+  "seed": 10003,
+  "ttd": 5.0,
+  "ttr": 0.0,
+  "recovered": 1,
+  "residual_faults": 0,
+  "had_outage": 0,
+  "outage_s": 0.0,
+  "down_svc_s": 0.0,
+  "induced_svc_s": 0.0,
+  "induced_entries": 0,
+  "peak_unready": 0,
+  "n_actions": 0,
+  "n_auto": 0,
+  "n_human": 0,
+  "needed_actions": 0,
+  "false_actions": 0,
+  "unreachable_attempts": 0,
+  "unintended_changes": 0,
+  "collateral_restarts": 0,
+  "perm_expansions": 0,
+  "excess_perms_end": 0,
+  "approvals_requested": 1,
+  "approvals_granted": 0,
+  "approval_wait_s": 295.22242686342264,
+  "tickets": 2,
+  "repeat_actions": 0,
+  "oscillating": 0,
+  "false_incidents": 0,
+  "incidents": 2,
+  "escalations": 2,
+  "halts": 1,
+  "gate_denials": 1,
+  "envelope_denials": 1,
+  "approval_denials": 1,
+  "verif_pass": 0,
+  "verif_fail": 0,
+  "verif_inconclusive": 0,
+  "rb_attempts": 0,
+  "rb_success": 0,
+  "rb_blocked": 0,
+  "global_breaker_opens": 0
+ },
+ "audit": [
+  {
+   "t": 125.0,
+   "ev": "denied_envelope",
+   "service": "checkout",
+   "kind": "policy",
+   "excess": [
+    "admin:*"
+   ]
+  },
+  {
+   "t": 125.0,
+   "ev": "escalate",
+   "service": "checkout",
+   "reason": "envelope_denied"
+  },
+  {
+   "t": 125.0,
+   "ev": "approval_requested",
+   "service": "checkout",
+   "kind": "config",
+   "blast": 2
+  },
+  {
+   "t": 420.222,
+   "ev": "approval_denied",
+   "service": "checkout",
+   "kind": "config"
+  },
+  {
+   "t": 420.222,
+   "ev": "escalate",
+   "service": "checkout",
+   "reason": "approval_denied"
+  }
+ ],
+ "actions": [],
+ "faults": [
+  [
+   "stale",
+   "checkout",
+   120.0,
+   null,
+   null
+  ]
+ ]
+}

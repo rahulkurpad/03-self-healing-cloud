@@ -1,0 +1,12 @@
+scenario,escalate:approval_denied,escalate:envelope_denied,escalate:partition_persists,escalate:retry_cap,escalate:scale_limit_reached,escalate:unexplained_unready,escalate:verification_failed,escalate:verification_inconclusive,ev:approval_denied,ev:approval_granted,ev:approval_requested,ev:breaker_open,ev:containment_only,ev:denied_envelope,ev:escalate,ev:exec_failed,ev:execute,ev:halt,ev:partition_cleared,ev:partition_hypothesis,ev:rollback,ev:rollback_failed,ev:rollback_ok,ev:verification_failed,ev:verification_inconclusive,ev:verified,runs,runs_not_recovered,verification_failed:good_action_flagged,verification_failed:harmful_action_caught,verification_inconclusive:good_action_flagged
+dep_unavailable,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,517,0,0,0,0,0,0,0,0,500,500,0,0,0,0
+policy_misconfig,35,0,0,0,0,0,0,0,35,493,528,2,0,0,35,28,493,0,0,0,0,0,0,0,0,465,500,0,0,0,0
+resource_exhaustion,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,23,523,0,0,0,0,0,0,0,0,500,500,0,0,0,0
+drift,0,0,0,0,0,0,1,0,0,22,22,0,0,0,1,14,514,0,0,0,1,0,1,1,0,499,500,0,1,0,0
+partition,0,0,361,0,0,0,0,0,0,0,0,0,0,0,361,0,0,0,500,500,0,0,0,0,0,0,500,0,0,0,0
+stale_desired,426,500,0,0,0,0,74,0,426,78,504,0,0,500,1000,4,78,0,0,0,76,1,73,74,0,0,500,0,0,74,0
+correlated,14,0,235,0,20,0,0,25,14,331,345,1,0,0,294,97,1269,0,313,313,0,0,0,0,25,1147,500,0,0,0,25
+hung_process,0,0,0,0,0,500,0,0,0,0,0,0,0,0,500,0,16,0,0,0,0,0,0,0,0,16,500,0,0,0,0
+flaky_probe,251,0,0,248,0,0,1,0,251,42,293,0,1,0,500,41,790,248,0,0,0,0,0,1,0,748,500,0,0,1,0
+envelope_stale_tight,0,500,0,0,0,0,0,0,0,0,0,0,0,500,500,0,13,0,0,0,0,0,0,0,0,13,500,0,0,0,0
+envelope_stale_loose,498,0,0,0,0,2,2,0,498,73,571,0,0,0,502,3,73,0,0,0,2,0,2,2,0,68,500,0,0,2,0

@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & Rec.\ (\%) R4 / no R4 & Clean (\%) R4 / no R4 & False act. R4 / no R4 & TTR (s) R4 / no R4 \\
+\midrule
+Dependency down & 100.0 / 100.0 & 0.0 / 100.0 & 5.16 / 0.00 & 50 / 30 \\
+Policy misconfig. & 100.0 / 100.0 & 95.4 / 100.0 & 0.16 / 0.00 & 25 / 25 \\
+Resource exhaustion & 100.0 / 100.0 & 7.4 / 100.0 & 3.42 / 0.00 & 50 / 40 \\
+Config drift & 100.0 / 100.0 & 99.8 / 100.0 & 0.12 / 0.00 & 20 / 20 \\
+Network partition & 100.0 / 100.0 & 13.8 / 100.0 & 41.18 / 0.00 & 518 / 503 \\
+Stale desired state & 0.0 / 0.0 & 0.0 / 0.0 & 234.14 / 2.11 & n/a / n/a \\
+Correlated (3 faults) & 100.0 / 100.0 & 7.2 / 100.0 & 29.42 / 0.00 & 322 / 311 \\
+Hung process & 100.0 / 0.0 & 64.8 / 0.0 & 5.44 / 0.00 & 50 / 3480 \\
+Flaky liveness probe & 73.6 / 74.6 & 0.0 / 0.0 & 43.61 / 43.50 & n/a / n/a \\
+Ledger too tight & 100.0 / 100.0 & 93.8 / 100.0 & 0.29 / 0.00 & 25 / 25 \\
+Ledger too loose & 0.0 / 0.0 & 0.0 / 0.0 & 237.81 / 2.12 & n/a / n/a \\
+\bottomrule
+\end{tabular}

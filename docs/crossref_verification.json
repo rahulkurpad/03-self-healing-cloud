@@ -1,0 +1,502 @@
+{
+ "kephart2003": {
+  "doi": "10.1109/MC.2003.1160055",
+  "title": "The vision of autonomic computing",
+  "container": "Computer",
+  "authors": [
+   "Kephart, J.O.",
+   "Chess, D.M."
+  ],
+  "volume": "36",
+  "issue": "1",
+  "page": "41-50",
+  "year": 2003
+ },
+ "burns2016": {
+  "doi": "10.1145/2890784",
+  "title": "Borg, Omega, and Kubernetes",
+  "container": "Communications of the ACM",
+  "authors": [
+   "Burns, Brendan",
+   "Grant, Brian",
+   "Oppenheimer, David",
+   "Brewer, Eric",
+   "Wilkes, John"
+  ],
+  "volume": "59",
+  "issue": "5",
+  "page": "50-57",
+  "year": 2016
+ },
+ "verma2015": {
+  "doi": "10.1145/2741948.2741964",
+  "title": "Large-scale cluster management at Google with Borg",
+  "container": "Proceedings of the Tenth European Conference on Computer Systems",
+  "authors": [
+   "Verma, Abhishek",
+   "Pedrosa, Luis",
+   "Korupolu, Madhukar",
+   "Oppenheimer, David",
+   "Tune, Eric",
+   "Wilkes, John"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1-17",
+  "year": 2015
+ },
+ "arcaini2015": {
+  "doi": "10.1109/SEAMS.2015.10",
+  "title": "Modeling and Analyzing MAPE-K Feedback Loops for Self-Adaptation",
+  "container": "2015 IEEE/ACM 10th International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+  "authors": [
+   "Arcaini, Paolo",
+   "Riccobene, Elvinia",
+   "Scandurra, Patrizia"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "13-23",
+  "year": 2015
+ },
+ "basiri2016": {
+  "doi": "10.1109/MS.2016.60",
+  "title": "Chaos Engineering",
+  "container": "IEEE Software",
+  "authors": [
+   "Basiri, Ali",
+   "Behnam, Niosha",
+   "de Rooij, Ruud",
+   "Hochstein, Lorin",
+   "Kosewski, Luke",
+   "Reynolds, Justin",
+   "Rosenthal, Casey"
+  ],
+  "volume": "33",
+  "issue": "3",
+  "page": "35-41",
+  "year": 2016
+ },
+ "gunawi2016": {
+  "doi": "10.1145/2987550.2987583",
+  "title": "Why Does the Cloud Stop Computing?",
+  "container": "Proceedings of the Seventh ACM Symposium on Cloud Computing",
+  "authors": [
+   "Gunawi, Haryadi S.",
+   "Hao, Mingzhe",
+   "Suminto, Riza O.",
+   "Laksono, Agung",
+   "Satria, Anang D.",
+   "Adityatama, Jeffry",
+   "Eliazar, Kurnia J."
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1-16",
+  "year": 2016
+ },
+ "notaro2021": {
+  "doi": "10.1145/3483424",
+  "title": "A Survey of AIOps Methods for Failure Management",
+  "container": "ACM Transactions on Intelligent Systems and Technology",
+  "authors": [
+   "Notaro, Paolo",
+   "Cardoso, Jorge",
+   "Gerndt, Michael"
+  ],
+  "volume": "12",
+  "issue": "6",
+  "page": "1-45",
+  "year": 2021
+ },
+ "avizienis2004": {
+  "doi": "10.1109/TDSC.2004.2",
+  "title": "Basic concepts and taxonomy of dependable and secure computing",
+  "container": "IEEE Transactions on Dependable and Secure Computing",
+  "authors": [
+   "Avizienis, A.",
+   "Laprie, J.-C.",
+   "Randell, B.",
+   "Landwehr, C."
+  ],
+  "volume": "1",
+  "issue": "1",
+  "page": "11-33",
+  "year": 2004
+ },
+ "huebscher2008": {
+  "doi": "10.1145/1380584.1380585",
+  "title": "A survey of autonomic computing—degrees, models, and applications",
+  "container": "ACM Computing Surveys",
+  "authors": [
+   "Huebscher, Markus C.",
+   "McCann, Julie A."
+  ],
+  "volume": "40",
+  "issue": "3",
+  "page": "1-28",
+  "year": 2008
+ },
+ "ghosh2007": {
+  "doi": "10.1016/j.dss.2006.06.011",
+  "title": "Self-healing systems — survey and synthesis",
+  "container": "Decision Support Systems",
+  "authors": [
+   "Ghosh, Debanjan",
+   "Sharman, Raj",
+   "Raghav Rao, H.",
+   "Upadhyaya, Shambhu"
+  ],
+  "volume": "42",
+  "issue": "4",
+  "page": "2164-2185",
+  "year": 2007
+ },
+ "rahman2019": {
+  "doi": "10.1016/j.infsof.2018.12.004",
+  "title": "A systematic mapping study of infrastructure as code research",
+  "container": "Information and Software Technology",
+  "authors": [
+   "Rahman, Akond",
+   "Mahdavi-Hezaveh, Rezvan",
+   "Williams, Laurie"
+  ],
+  "volume": "108",
+  "issue": null,
+  "page": "65-77",
+  "year": 2019
+ },
+ "wilson1927": {
+  "doi": "10.1080/01621459.1927.10502953",
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "container": "Journal of the American Statistical Association",
+  "authors": [
+   "Wilson, Edwin B."
+  ],
+  "volume": "22",
+  "issue": "158",
+  "page": "209-212",
+  "year": 1927
+ },
+ "shambaugh2016": {
+  "doi": "10.1145/2980983.2908083",
+  "title": "Rehearsal: a configuration verification tool for puppet",
+  "container": "ACM SIGPLAN Notices",
+  "authors": [
+   "Shambaugh, Rian",
+   "Weiss, Aaron",
+   "Guha, Arjun"
+  ],
+  "volume": "51",
+  "issue": "6",
+  "page": "416-430",
+  "year": 2016
+ },
+ "chen2024": {
+  "doi": "10.1145/3627703.3629553",
+  "title": "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents",
+  "container": "Proceedings of the Nineteenth European Conference on Computer Systems",
+  "authors": [
+   "Chen, Yinfang",
+   "Xie, Huaibing",
+   "Ma, Minghua",
+   "Kang, Yu",
+   "Gao, Xin",
+   "Shi, Liu",
+   "Cao, Yunjie",
+   "Gao, Xuedong",
+   "Fan, Hao",
+   "Wen, Ming",
+   "Zeng, Jun",
+   "Ghosh, Supriyo",
+   "Zhang, Xuchao",
+   "Zhang, Chaoyun",
+   "Lin, Qingwei",
+   "Rajmohan, Saravan",
+   "Zhang, Dongmei",
+   "Xu, Tianyin"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "674-688",
+  "year": 2024
+ },
+ "soldani2022": {
+  "doi": "10.1145/3501297",
+  "title": "Anomaly Detection and Failure Root Cause Analysis in (Micro) Service-Based Cloud Applications: A Survey",
+  "container": "ACM Computing Surveys",
+  "authors": [
+   "Soldani, Jacopo",
+   "Brogi, Antonio"
+  ],
+  "volume": "55",
+  "issue": "3",
+  "page": "1-39",
+  "year": 2022
+ },
+ "candea2004": {
+  "doi": "10.1109/MC.2004.219",
+  "title": "Recovery-oriented computing: building multitier dependability",
+  "container": "Computer",
+  "authors": [
+   "Candea, G.",
+   "Brown, A.B.",
+   "Fox, A.",
+   "Patterson, D."
+  ],
+  "volume": "37",
+  "issue": "11",
+  "page": "60-67",
+  "year": 2004
+ },
+ "ahmed2023": {
+  "doi": "10.1109/ICSE48619.2023.00149",
+  "title": "Recommending Root-Cause and Mitigation Steps for Cloud Incidents using Large Language Models",
+  "container": "2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE)",
+  "authors": [
+   "Ahmed, Toufique",
+   "Ghosh, Supriyo",
+   "Bansal, Chetan",
+   "Zimmermann, Thomas",
+   "Zhang, Xuchao",
+   "Rajmohan, Saravan"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1737-1749",
+  "year": 2023
+ },
+ "jiang2020": {
+  "doi": "10.1145/3368089.3417054",
+  "title": "How to mitigate the incident? an effective troubleshooting guide recommendation technique for online service systems",
+  "container": "Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
+  "authors": [
+   "Jiang, Jiajun",
+   "Lu, Weihai",
+   "Chen, Junjie",
+   "Lin, Qingwei",
+   "Zhao, Pu",
+   "Kang, Yu",
+   "Zhang, Hongyu",
+   "Xiong, Yingfei",
+   "Gao, Feng",
+   "Xu, Zhangwei",
+   "Dang, Yingnong",
+   "Zhang, Dongmei"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1410-1420",
+  "year": 2020
+ },
+ "metcalfe1976": {
+  "doi": "10.1145/360248.360253",
+  "title": "Ethernet",
+  "container": "Communications of the ACM",
+  "authors": [
+   "Metcalfe, Robert M.",
+   "Boggs, David R."
+  ],
+  "volume": "19",
+  "issue": "7",
+  "page": "395-404",
+  "year": 1976
+ },
+ "efron1979": {
+  "doi": "10.1214/aos/1176344552",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "container": "The Annals of Statistics",
+  "authors": [
+   "Efron, B."
+  ],
+  "volume": "7",
+  "issue": "1",
+  "page": "1-26",
+  "year": 1979
+ },
+ "sargent2013": {
+  "doi": "10.1057/jos.2012.20",
+  "title": "Verification and validation of simulation models",
+  "container": "Journal of Simulation",
+  "authors": [
+   "Sargent, R G"
+  ],
+  "volume": "7",
+  "issue": "1",
+  "page": "12-24",
+  "year": 2013
+ },
+ "saltzer1975": {
+  "doi": "10.1109/PROC.1975.9939",
+  "title": "The protection of information in computer systems",
+  "container": "Proceedings of the IEEE",
+  "authors": [
+   "Saltzer, J.H.",
+   "Schroeder, M.D."
+  ],
+  "volume": "63",
+  "issue": "9",
+  "page": "1278-1308",
+  "year": 1975
+ },
+ "hellerstein2004": {
+  "doi": "10.1002/047166880X",
+  "title": "Feedback Control of Computing Systems",
+  "container": "",
+  "authors": [
+   "Hellerstein, Joseph L.",
+   "Diao, Yixin",
+   "Parekh, Sujay",
+   "Tilbury, Dawn M."
+  ],
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "year": 2004
+ },
+ "weyns2023": {
+  "doi": "10.1145/3589227",
+  "title": "Self-Adaptation in Industry: A Survey",
+  "container": "ACM Transactions on Autonomous and Adaptive Systems",
+  "authors": [
+   "Weyns, Danny",
+   "Gerostathopoulos, Ilias",
+   "Abbas, Nadeem",
+   "Andersson, Jesper",
+   "Biffl, Stefan",
+   "Brada, Premek",
+   "Bures, Tomas",
+   "Di Salle, Amleto",
+   "Galster, Matthias",
+   "Lago, Patricia",
+   "Lewis, Grace",
+   "Litoiu, Marin",
+   "Musil, Angelika",
+   "Musil, Juergen",
+   "Patros, Panos",
+   "Pelliccione, Patrizio"
+  ],
+  "volume": "18",
+  "issue": "2",
+  "page": "1-44",
+  "year": 2023
+ },
+ "weyns2021": {
+  "doi": "10.1109/SEAMS51251.2021.00036",
+  "title": "Towards Better Adaptive Systems by Combining MAPE, Control Theory, and Machine Learning",
+  "container": "2021 International Symposium on Software Engineering for Adaptive and Self-Managing Systems (SEAMS)",
+  "authors": [
+   "Weyns, Danny",
+   "Schmerl, Bradley",
+   "Kishida, Masako",
+   "Leva, Alberto",
+   "Litoiu, Marin",
+   "Ozay, Necmiye",
+   "Paterson, Colin",
+   "Tei, Kenji"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "217-223",
+  "year": 2021
+ },
+ "ghosh2022": {
+  "doi": "10.1145/3542929.3563482",
+  "title": "How to fight production incidents?",
+  "container": "Proceedings of the 13th Symposium on Cloud Computing",
+  "authors": [
+   "Ghosh, Supriyo",
+   "Shetty, Manish",
+   "Bansal, Chetan",
+   "Nath, Suman"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "126-141",
+  "year": 2022
+ },
+ "liu2019": {
+  "doi": "10.1145/3317550.3321438",
+  "title": "What bugs cause production cloud incidents?",
+  "container": "Proceedings of the Workshop on Hot Topics in Operating Systems",
+  "authors": [
+   "Liu, Haopeng",
+   "Lu, Shan",
+   "Musuvathi, Madan",
+   "Nath, Suman"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "155-162",
+  "year": 2019
+ },
+ "gu2023": {
+  "doi": "10.1145/3600006.3613161",
+  "title": "Acto: Automatic End-to-End Testing for Operation Correctness of Cloud System Management",
+  "container": "Proceedings of the 29th Symposium on Operating Systems Principles",
+  "authors": [
+   "Gu, Jiawei Tyler",
+   "Sun, Xudong",
+   "Zhang, Wentao",
+   "Jiang, Yuxuan",
+   "Wang, Chen",
+   "Vaziri, Mandana",
+   "Legunsen, Owolabi",
+   "Xu, Tianyin"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "96-112",
+  "year": 2023
+ },
+ "huang2017": {
+  "doi": "10.1145/3102980.3103005",
+  "title": "Gray Failure",
+  "container": "Proceedings of the 16th Workshop on Hot Topics in Operating Systems",
+  "authors": [
+   "Huang, Peng",
+   "Guo, Chuanxiong",
+   "Zhou, Lidong",
+   "Lorch, Jacob R.",
+   "Dang, Yingnong",
+   "Chintalapati, Murali",
+   "Yao, Randolph"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "150-155",
+  "year": 2017
+ },
+ "bronson2021": {
+  "doi": "10.1145/3458336.3465286",
+  "title": "Metastable failures in distributed systems",
+  "container": "Proceedings of the Workshop on Hot Topics in Operating Systems",
+  "authors": [
+   "Bronson, Nathan",
+   "Aghayev, Abutalib",
+   "Charapko, Aleksey",
+   "Zhu, Timothy"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "221-227",
+  "year": 2021
+ },
+ "alshiekh2018": {
+  "doi": "10.1609/aaai.v32i1.11797",
+  "title": "Safe Reinforcement Learning via Shielding",
+  "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "authors": [
+   "Alshiekh, Mohammed",
+   "Bloem, Roderick",
+   "Ehlers, Rüdiger",
+   "Könighofer, Bettina",
+   "Niekum, Scott",
+   "Topcu, Ufuk"
+  ],
+  "volume": "32",
+  "issue": "1",
+  "page": null,
+  "year": 2018
+ }
+}

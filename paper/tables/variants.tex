@@ -1,0 +1,22 @@
+\begin{tabular}{@{}lrrrrrr@{\hskip 8pt}rrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Clean recovery (\%)} & \multicolumn{6}{c}{Median TTR (s)} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Scenario & Gov & +R4 & +R4s & +R4/all & Loop & Loop/all & Gov & +R4 & +R4s & +R4/all & Loop & Loop/all \\
+\midrule
+Dependency down & 100.0 & 1.2 & 99.6 & 82.6 & 100.0 & 100.0 & 30 & 50 & 30 & 221 & 30 & 203 \\
+Policy misconfig. & 99.8 & 89.4 & 99.8 & 88.8 & 100.0 & 99.8 & 219 & 211 & 218 & 231 & 218 & 221 \\
+Resource exhaustion & 100.0 & 9.2 & 99.2 & 50.0 & 100.0 & 100.0 & 40 & 50 & 40 & 55 & 40 & 40 \\
+Config drift & 100.0 & 99.0 & 99.6 & 96.0 & 99.8 & 99.8 & 20 & 20 & 20 & 20 & 20 & 20 \\
+Network partition & 100.0 & 88.6 & 99.8 & 85.8 & 100.0 & 100.0 & 503 & 503 & 503 & 503 & 503 & 503 \\
+Stale desired state & 86.4$^{\dagger}$ & 84.0$^{\dagger}$ & 84.6$^{\dagger}$ & 86.4$^{\dagger}$ & 85.2$^{\dagger}$ & 87.2$^{\dagger}$ & -- & -- & -- & -- & -- & -- \\
+Correlated (3 faults) & 99.6 & 44.0 & 99.0 & 76.2 & 99.8 & 99.4 & 425 & 536 & 426 & 636 & 420 & 531 \\
+Hung process & 0.0$^{\ddagger}$ & 80.8 & 99.6 & 90.6 & 96.8 & 97.6 & 3480 & 50 & 50 & 227 & 725 & 718 \\
+Flaky liveness probe & 41.6 & 40.8 & 40.2 & 43.6 & 42.6 & 41.6 & -- & -- & -- & -- & -- & -- \\
+Ledger too tight & 96.8 & 90.4 & 94.4 & 92.6 & 97.4 & 96.2 & 713 & 712 & 693 & 670 & 692 & 695 \\
+Ledger too loose & 86.4$^{\dagger}$ & 87.4$^{\dagger}$ & 86.2$^{\dagger}$ & 86.8$^{\dagger}$ & 86.4$^{\dagger}$ & 88.0$^{\dagger}$ & -- & -- & -- & -- & -- & -- \\
+\midrule
+Mean, core 7 & 98.0 & 59.3 & 97.4 & 80.8 & 97.8 & 98.0 &  &  &  &  &  &  \\
+Mean, all 11 & 82.8 & 65.0 & 91.1 & 79.9 & 91.6 & 91.8 &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}

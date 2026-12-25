@@ -1,0 +1,36 @@
+{
+ "testbed_code_sha256": "1665b272a1fd8c3e0fa308be460ed867b53013fdb66577411733ce73f9b9e467",
+ "simulator_code_sha256": "18f1d9caef7fa67c7f90671cf8d54c4a4148f1d781c39113f36bcd64c6d4776e",
+ "frozen_files": [
+  "__init__.py",
+  "adapter.py",
+  "cluster.py",
+  "episode.py",
+  "rtsim.py",
+  "runner.py",
+  "service.py"
+ ],
+ "dev_seeds": [
+  0,
+  1,
+  2
+ ],
+ "held_out_seeds": [
+  30000,
+  30009
+ ],
+ "scenarios": [
+  "crash",
+  "hang",
+  "slow_dep",
+  "stale_ready"
+ ],
+ "controllers": [
+  "none",
+  "rules",
+  "rg_full_r4s",
+  "declarative",
+  "decl_isolated"
+ ],
+ "note": "Testbed code hash recorded by the author before the held-out testbed run (seeds 30000-30009), after the development runs on seeds 0-2 described in results/testbed/dev_log.md. The simulator hash is the simulator's third freeze, unchanged. The repository cannot show that this hash was written before the results; that order is attested by the author. run_testbed.py refuses the held-out run if either hash differs."
+}
