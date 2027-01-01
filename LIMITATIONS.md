@@ -27,7 +27,8 @@
    recorded incident traces. The local testbed (item 14) runs the controller code against real processes, but on
    one host and loopback only.
 9. **Statistics.** Intervals reflect seed variation only. No multiplicity adjustment across 11 scenarios,
-   24 controllers and 17 sweeps. Pooled scenario means are descriptive. Rare events (rollbacks blocked by the
+   24 controllers and 17 sweeps in the simulation or across the process testbed's cells; only the container
+   testbed (item 15) has preregistered primary contrasts with a Holm correction. Pooled scenario means are descriptive. Rare events (rollbacks blocked by the
    envelope, retry caps, global breaker) have few observations. Paired comparisons do not share noise streams.
 10. **Development history.** See `results/dev_log.md` and the manuscript. Hypotheses were not pre-registered. The
    code was frozen by hash before each held-out run, but the repository cannot show the order; it is attested by
@@ -49,4 +50,18 @@
     simulator's assumed 20 s (2 s after scaling). Episodes ran five at a time on one machine, so host load adds
     probe-timeout noise, counted as blips. Ten seeds per cell give wide intervals (0 of 10 is 0-28%, Wilson);
     the testbed shows mechanisms and their direction, not rates to report as estimates.
-
+15. **Container testbed.** One host: 14 service containers per deployment, up to four deployments at a time, in one
+    Linux virtual machine (5 vCPUs) on the same machine as the process testbed, so "network" faults act on a
+    virtual bridge inside one kernel, not between hosts. Three controllers (Rules, Rules+Gov+R4s, Loop), restarts
+    only, so rollback, approval and the layers that guard configuration, policy and scale actions are not
+    exercised (rollback attempts are zero by construction). No human; escalations are recorded and never acted on.
+    Episodes last 60 s, so recovery after a 20 s fault window has little room, and a controller that escalates once
+    and waits is scored as not recovered. Recovery and ground truth come from the testbed's own oracle and fault
+    record. The stale-policy cell under the enforced envelope cannot recover by construction (the policy of record
+    forbids the needed restart). Fault magnitudes (600 ms latency, 35% loss, pids limit 48, 8 MiB backlog per
+    failed check) and the authority's budgets are single values, not swept. Ten final seeds per cell; the seven
+    primary contrasts pool cells, so they say whether an effect exists in this testbed, not how large it would be
+    elsewhere. Wall-clock measurements depend on host load, which was recorded per episode (other work ran on the
+    machine during the run). The freeze precedes the final run only by the author's attestation and the recorded
+    timestamps. Development found eight harness defects (`results/container/dev_log.md`), including two that had
+    made the parked December 29 episodes meaningless.

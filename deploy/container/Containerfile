@@ -1,0 +1,10 @@
+# Image for the container testbed (src/shccontainer/). One image serves every role:
+#   service, collector, oracle, authority, policy source: python3 /app/agent.py <role> ... (agent mounted read-only)
+#   tools: idle; its root filesystem supplies tc and iptables to the fault scripts (nsenter --mount)
+# The base is the Docker Hub official image, pinned by its index digest. Package versions installed here are recorded in results/container/environment.json.
+FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends iproute2 iptables \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+USER 65534:65534

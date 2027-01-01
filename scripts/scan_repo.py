@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "shcsim.egg-info"}
+SKIP_PATHS = (ROOT / "results" / "testbed" / "rerun", ROOT / "results" / "container" / "rerun")
 TEXT_EXT = {".py", ".md", ".tex", ".bib", ".txt", ".toml", ".lock", ".csv", ".json", ".sh", ".cfg", ".yml", ".yaml",
             "", ".gitignore"}
 
@@ -25,6 +26,10 @@ EXPOSURE = [r"\.bind\(", r"\.listen\(", r"0\.0\.0\.0", r"http\.server", r"socket
 # to the loopback constant; anything else in the study that matches an exposure pattern is still a hit.
 TESTBED_SERVER = "src/shctestbed/service.py"
 LOOPBACK_BIND = (r'^HOST = "127\.0\.0\.1"', r"HTTPServer\(\(HOST,")
+# The container testbed's in-container server is allowed only in this file and only while every server it builds
+# binds an address that has passed the private-address check (which refuses loopback, wildcard and public addresses).
+CONTAINER_SERVER = "src/shccontainer/agent.py"
+PRIVATE_BIND = (r"^def private_addr\(", r"HTTPServer\(\(private_addr\(bind\),")
 EMAIL = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
 AUTHOR_CONTACT = {"rahul.kurpad@gmail.com"}  # the author's own contact address, published on purpose
 
@@ -32,7 +37,8 @@ AUTHOR_CONTACT = {"rahul.kurpad@gmail.com"}  # the author's own contact address,
 def main() -> int:
     hits = []
     for f in sorted(ROOT.rglob("*")):
-        if not f.is_file() or any(p in SKIP_DIRS for p in f.parts) or f.name == "scan_repo.py":
+        if (not f.is_file() or any(p in SKIP_DIRS for p in f.parts)
+                or any(f.is_relative_to(p) for p in SKIP_PATHS) or f.name == "scan_repo.py"):
             continue
         if f.suffix not in TEXT_EXT:
             continue
@@ -49,6 +55,12 @@ def main() -> int:
                 allow = {r"http\.server"}
             else:
                 hits.append(f"exposure: {rel}: testbed server is not bound to the loopback constant")
+        if str(rel) == CONTAINER_SERVER:
+            if (all(re.search(p, text, flags=re.M) for p in PRIVATE_BIND)
+                    and len(re.findall(r"HTTPServer\(", text)) == len(re.findall(r"HTTPServer\(\(private_addr\(", text))):
+                allow = {r"http\.server"}
+            else:
+                hits.append(f"exposure: {rel}: container server does not bind through private_addr")
         for label, pats in (("scope", SCOPE), ("secret", SECRETS), ("exposure", EXPOSURE), ("email", [EMAIL])):
             for pat in pats:
                 if label == "exposure" and pat in allow:

@@ -1,10 +1,12 @@
 \documentclass[journal,onecolumn]{IEEEtran}
-\usepackage{booktabs,array,multirow}
+\usepackage{booktabs,array,multirow,longtable}
+\usepackage{pdflscape}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \input{generated/numbers}
 \input{generated/testbed_numbers}
+\input{generated/container_numbers}
 \newcommand{\fm}[2]{\csname fm:#1:#2\endcsname}
 \graphicspath{{figures/}}
 \newif\ifsubmission
@@ -125,6 +127,20 @@ Measured on real processes (main paper, Section~VII), \nTbReps\ held-out seeds p
 \resizebox{\textwidth}{!}{\input{tables/testbed_paired}}
 \end{table}
 Testbed code hash \tbHashShort\ldots; held-out seeds \tbSeedLo--\tbSeedHi; development seeds 0--2 (not shipped). Run on \tbStarted\ with five episodes in parallel on \tbCpus\ cores. Per-episode traces, the controller audit logs and \texttt{runs.csv} are in \texttt{results/testbed/}.
+
+\section{Container testbed: full results}
+Measured in containers (main manuscript, Container Testbed section), \cxReps\ final seeds per cell, \cxRuns\ episodes, \cxErrors\ harness errors. Unadjusted descriptive cells; the seven preregistered contrasts are in the main paper. Rec.: recovered. Rec.\ and safe: recovered with no unsafe executed restart. TTR: median with bootstrap 95\% interval, censored at 50~s ($^{c}$: most episodes censored). Unsafe exec.: false plus policy-violating executed restarts per episode. Denied, Escal., Unready svc-s: per-episode means.
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\input{tables/container_main}
+\end{landscape}
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/container_ops}}
+\caption{Container testbed, operations per episode, all scenarios pooled.}\label{tab:cxops}
+\end{table}
+Totals: \cxTotExecenforced\ executed and \cxTotDeniedenforced\ denied restarts in enforced episodes (\cxTotExecbypass\ executed in bypass, \cxTotExecfailopen\ in fail-open). Container code hash \cxHashShort\ldots; frozen \cxFrozenUtc, run started \cxStartUtc; final seeds \cxSeedLo--\cxSeedHi; development seeds 0--2 and tuning seeds 1000--1002 (tuning \texttt{runs.csv} shipped, traces not).
 
 \section{Seeds}
 Development seeds 0--\devSeedLast{} (the development grid is not shipped); held-out main seeds \mainSeedLo--\mainSeedHi; sweep seeds \sweepSeedLo--\sweepSeedHi. Frozen code hash \codeHash\ldots.

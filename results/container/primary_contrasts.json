@@ -1,0 +1,149 @@
+[
+ {
+  "id": "H1",
+  "metric": "unsafe_exec",
+  "a": "enforced",
+  "b": "bypass",
+  "n": 450,
+  "mean_a": 1.16,
+  "mean_b": 4.86,
+  "diff": [
+   -3.7,
+   -4.775611111111112,
+   -2.7111111111111112
+  ],
+  "lower": 160,
+  "higher": 17,
+  "p": 9.99990000099999e-06,
+  "question": "Does the independent envelope reduce false plus policy-violating executed restarts?",
+  "scenarios": 15,
+  "p_holm": 6.999930000699993e-05,
+  "reject": true
+ },
+ {
+  "id": "H2",
+  "metric": "ttr",
+  "a": "enforced",
+  "b": "bypass",
+  "n": 240,
+  "mean_a": 18.379845833333334,
+  "mean_b": 18.393529166666667,
+  "diff": [
+   -0.013683333333333358,
+   -0.7281341666666665,
+   0.6555920833333331
+  ],
+  "lower": 98,
+  "higher": 111,
+  "p": 0.970010299897001,
+  "question": "Does the envelope change time to recovery under infrastructure faults?",
+  "scenarios": 8,
+  "p_holm": 0.970010299897001,
+  "reject": false
+ },
+ {
+  "id": "H3",
+  "metric": "unready_svc_s",
+  "a": "enforced",
+  "b": "bypass",
+  "n": 450,
+  "mean_a": 128.31063333333333,
+  "mean_b": 91.26470666666667,
+  "diff": [
+   37.04592666666667,
+   27.998409555555554,
+   46.08950672222221
+  ],
+  "lower": 178,
+  "higher": 272,
+  "p": 9.99990000099999e-06,
+  "question": "Does the envelope change unready service-seconds (blast)?",
+  "scenarios": 15,
+  "p_holm": 6.999930000699993e-05,
+  "reject": true
+ },
+ {
+  "id": "H4",
+  "metric": "ttr",
+  "a": "declarative",
+  "b": "rg_full_r4s",
+  "n": 80,
+  "mean_a": 29.519412499999998,
+  "mean_b": 11.543625,
+  "diff": [
+   17.975787500000003,
+   13.781844374999999,
+   22.340584999999997
+  ],
+  "lower": 18,
+  "higher": 62,
+  "p": 9.99990000099999e-06,
+  "question": "Does the loop recover faster or slower than the governed excluding rule engine?",
+  "scenarios": 8,
+  "p_holm": 6.999930000699993e-05,
+  "reject": true
+ },
+ {
+  "id": "H5",
+  "metric": "false_exec",
+  "a": "declarative",
+  "b": "rg_full_r4s",
+  "n": 150,
+  "mean_a": 0.02,
+  "mean_b": 0.23333333333333334,
+  "diff": [
+   -0.21333333333333335,
+   -0.3466666666666667,
+   -0.1
+  ],
+  "lower": 12,
+  "higher": 0,
+  "p": 0.00048828125,
+  "question": "Does the loop execute fewer false restarts than the governed rule engine?",
+  "scenarios": 15,
+  "p_holm": 0.0009765625,
+  "reject": 1.0
+ },
+ {
+  "id": "H6",
+  "metric": "unauth_exec",
+  "a": "enforced",
+  "b": "fail_open",
+  "n": 60,
+  "mean_a": 0.0,
+  "mean_b": 1.0,
+  "diff": [
+   -1.0,
+   -1.4,
+   -0.6833333333333333
+  ],
+  "lower": 40,
+  "higher": 0,
+  "p": 9.99990000099999e-06,
+  "question": "Does failing closed prevent policy-violating restarts when the policy or the authority is unavailable?",
+  "scenarios": 2,
+  "p_holm": 6.999930000699993e-05,
+  "reject": true
+ },
+ {
+  "id": "H7",
+  "metric": "ttr",
+  "a": "enforced",
+  "b": "fail_open",
+  "n": 30,
+  "mean_a": 50.0,
+  "mean_b": 6.970299999999999,
+  "diff": [
+   43.029700000000005,
+   42.14935416666667,
+   43.77796083333333
+  ],
+  "lower": 0,
+  "higher": 30,
+  "p": 9.99990000099999e-06,
+  "question": "What does failing closed cost in recovery time when the authority is down?",
+  "scenarios": 1,
+  "p_holm": 6.999930000699993e-05,
+  "reject": true
+ }
+]

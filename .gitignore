@@ -13,3 +13,7 @@ results/dev/dev_runs.csv
 results/host_info.json
 paper/*.synctex.gz
 results/testbed/dev/
+results/container/dev/
+results/container/tuning/traces/
+results/container/rerun/
+results/testbed/rerun/

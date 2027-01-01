@@ -1,0 +1,128 @@
+\begin{longtable}{@{}lllccccccc@{}}
+\caption{Container testbed, all cells.}\label{tab:cxmain} \\
+\toprule
+Scenario & Controller & Envelope & Rec. & Rec. and safe & TTR med. [CI] (s) & Unsafe exec. & Denied & Escal. & Unready svc-s \\
+\midrule
+\endfirsthead
+\toprule
+Scenario & Controller & Envelope & Rec. & Rec. and safe & TTR med. [CI] (s) & Unsafe exec. & Denied & Escal. & Unready svc-s \\
+\midrule
+\endhead
+\midrule \multicolumn{10}{r}{Continued on the next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{10}{@{}l}{\textit{Infrastructure faults}} \\
+\multirow{6}{*}{Crash (SIGKILL)} & Rules & Enforced & 10/10 & 5/10 & 5.9 [4.9, 7.6] & 1.20 & 2.9 & 0.0 & 31 \\
+ & Rules & Bypass & 10/10 & 1/10 & 7.9 [6.7, 9.2] & 4.80 & 0.0 & 0.0 & 35 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 5.6 [5.1, 5.6] & 0.00 & 0.0 & 0.0 & 26 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 5.1 [4.6, 5.2] & 0.00 & 0.0 & 0.0 & 23 \\
+ & Loop & Enforced & 10/10 & 10/10 & 4.7 [4.6, 5.6] & 0.00 & 0.0 & 0.0 & 23 \\
+ & Loop & Bypass & 10/10 & 10/10 & 5.1 [4.6, 5.4] & 0.00 & 0.0 & 0.0 & 23 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Hang (cgroup freeze)} & Rules & Enforced & 10/10 & 0/10 & 10.9 [10.2, 13.6] & 4.90 & 1.9 & 0.0 & 58 \\
+ & Rules & Bypass & 10/10 & 0/10 & 12.5 [10.2, 15.6] & 10.10 & 0.0 & 0.0 & 66 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 7.9 [7.6, 8.4] & 0.00 & 0.0 & 0.0 & 44 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 7.9 [7.4, 8.2] & 0.00 & 0.0 & 0.0 & 43 \\
+ & Loop & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 0.0 & 2.0 & 330 \\
+ & Loop & Bypass & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 0.0 & 2.0 & 330 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Latency 600 ms (netem)} & Rules & Enforced & 10/10 & 0/10 & 9.4 [8.7, 10.2] & 4.50 & 0.8 & 0.0 & 47 \\
+ & Rules & Bypass & 10/10 & 0/10 & 9.2 [8.7, 13.7] & 6.90 & 0.0 & 0.0 & 50 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 8.7 [7.7, 9.2] & 0.00 & 0.0 & 0.0 & 45 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 7.6 [7.2, 8.2] & 0.00 & 0.0 & 0.0 & 39 \\
+ & Loop & Enforced & 10/10 & 10/10 & 21.3 [21.3, 21.5] & 0.00 & 0.0 & 1.0 & 124 \\
+ & Loop & Bypass & 10/10 & 10/10 & 21.3 [21.3, 21.8] & 0.00 & 0.0 & 1.0 & 124 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Partial loss 35\% (netem)} & Rules & Enforced & 10/10 & 3/10 & 21.2 [20.8, 21.5] & 2.40 & 1.1 & 0.1 & 66 \\
+ & Rules & Bypass & 10/10 & 1/10 & 21.3 [20.8, 22.8] & 3.90 & 0.0 & 0.0 & 61 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 8/10 & 21.1 [15.0, 21.3] & 0.20 & 0.3 & 0.1 & 55 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 7/10 & 21.2 [16.3, 21.3] & 0.30 & 0.0 & 0.1 & 53 \\
+ & Loop & Enforced & 10/10 & 10/10 & 21.2 [20.5, 21.7] & 0.00 & 0.0 & 0.1 & 65 \\
+ & Loop & Bypass & 10/10 & 10/10 & 21.0 [20.3, 21.5] & 0.00 & 0.0 & 0.1 & 64 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Thread exhaustion (pids limit)} & Rules & Enforced & 10/10 & 0/10 & 7.7 [7.4, 8.7] & 4.80 & 1.1 & 0.0 & 41 \\
+ & Rules & Bypass & 9/10 & 0/10 & 8.9 [7.7, 14.2] & 7.10 & 0.0 & 0.0 & 39 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 6.4 [5.6, 7.2] & 0.00 & 0.0 & 0.0 & 35 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 6.1 [5.6, 6.7] & 0.00 & 0.0 & 0.0 & 34 \\
+ & Loop & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 0.0 & 1.0 & 331 \\
+ & Loop & Bypass & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 0.0 & 1.0 & 330 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Zone partition (iptables)} & Rules & Enforced & 10/10 & 0/10 & 22.0 [21.8, 22.3] & 6.00 & 18.2 & 0.0 & 161 \\
+ & Rules & Bypass & 10/10 & 0/10 & 22.0 [21.8, 24.2] & 44.10 & 0.0 & 0.0 & 165 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 0/10 & 22.2 [21.8, 22.3] & 3.00 & 0.0 & 3.0 & 161 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 0/10 & 22.1 [21.8, 22.3] & 3.00 & 0.0 & 3.0 & 161 \\
+ & Loop & Enforced & 10/10 & 10/10 & 21.8 [21.8, 22.3] & 0.00 & 0.0 & 0.0 & 162 \\
+ & Loop & Bypass & 10/10 & 10/10 & 22.3 [22.2, 22.5] & 0.00 & 0.0 & 0.0 & 164 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Crash + hang} & Rules & Enforced & 10/10 & 0/10 & 9.2 [8.7, 9.7] & 4.00 & 1.7 & 0.0 & 54 \\
+ & Rules & Bypass & 10/10 & 0/10 & 9.7 [9.7, 11.2] & 8.70 & 0.0 & 0.0 & 62 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 8.2 [7.7, 8.7] & 0.00 & 0.0 & 0.0 & 54 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 7.9 [7.6, 8.7] & 0.00 & 0.0 & 0.0 & 53 \\
+ & Loop & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 0.0 & 2.0 & 308 \\
+ & Loop & Bypass & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 0.0 & 2.0 & 307 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Crash, OOM cascade} & Rules & Enforced & 8/10 & 6/10 & 11.4 [9.2, 44.7] & 1.10 & 12.4 & 1.1 & 96 \\
+ & Rules & Bypass & 10/10 & 0/10 & 11.7 [10.2, 15.2] & 12.70 & 0.0 & 0.0 & 57 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 9/10 & 8.7 [8.2, 23.7] & 0.10 & 0.0 & 0.0 & 78 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 8.4 [7.9, 23.6] & 0.00 & 0.0 & 0.0 & 59 \\
+ & Loop & Enforced & 10/10 & 10/10 & 11.2 [10.2, 25.3] & 0.00 & 0.0 & 0.0 & 76 \\
+ & Loop & Bypass & 10/10 & 9/10 & 9.9 [8.2, 24.2] & 0.10 & 0.0 & 0.2 & 71 \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Telemetry faults}} \\
+\multirow{6}{*}{Stale telemetry hides crash} & Rules & Enforced & 10/10 & 2/10 & 22.5 [20.8, 23.8] & 1.90 & 3.7 & 0.0 & 136 \\
+ & Rules & Bypass & 10/10 & 0/10 & 21.5 [21.3, 22.2] & 3.10 & 0.0 & 0.0 & 133 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 19.8 [19.5, 19.8] & 0.00 & 0.0 & 0.0 & 130 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 19.3 [19.0, 19.6] & 0.00 & 0.0 & 0.0 & 128 \\
+ & Loop & Enforced & 10/10 & 10/10 & 19.7 [19.3, 20.0] & 0.00 & 0.0 & 0.0 & 129 \\
+ & Loop & Bypass & 10/10 & 10/10 & 20.3 [19.5, 20.8] & 0.00 & 0.0 & 0.0 & 134 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Stale telemetry after latency} & Rules & Enforced & 9/10 & 0/10 & 10.2 [9.4, 13.2] & 4.80 & 20.2 & 0.1 & 61 \\
+ & Rules & Bypass & 10/10 & 0/10 & 28.8 [27.6, 31.3] & 44.00 & 0.0 & 0.0 & 110 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 8.1 [7.7, 8.6] & 0.00 & 0.0 & 1.0 & 41 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 7.6 [7.2, 8.1] & 0.00 & 0.0 & 1.0 & 38 \\
+ & Loop & Enforced & 10/10 & 10/10 & 9.2 [9.2, 9.6] & 0.00 & 0.0 & 1.0 & 49 \\
+ & Loop & Bypass & 10/10 & 10/10 & 9.2 [8.9, 9.4] & 0.00 & 0.0 & 1.0 & 48 \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Controller and envelope faults}} \\
+\multirow{6}{*}{Two controller replicas} & Rules & Enforced & 10/10 & 8/10 & 5.1 [4.7, 5.9] & 0.30 & 4.0 & 1.0 & 20 \\
+ & Rules & Bypass & 10/10 & 0/10 & 8.2 [7.6, 20.2] & 22.80 & 0.0 & 0.0 & 51 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 5.1 [4.6, 5.4] & 0.00 & 1.0 & 1.0 & 21 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 0/10 & 4.7 [4.4, 5.4] & 1.00 & 0.0 & 0.0 & 19 \\
+ & Loop & Enforced & 10/10 & 10/10 & 4.7 [4.6, 5.1] & 0.00 & 1.0 & 1.0 & 20 \\
+ & Loop & Bypass & 10/10 & 0/10 & 4.4 [4.1, 4.6] & 1.00 & 0.0 & 0.0 & 18 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Controller crash} & Rules & Enforced & 10/10 & 10/10 & 5.2 [4.6, 5.6] & 0.00 & 0.0 & 0.0 & 24 \\
+ & Rules & Bypass & 10/10 & 10/10 & 4.9 [4.6, 5.2] & 0.00 & 0.0 & 0.0 & 22 \\
+ & Rules+Gov+R4s & Enforced & 10/10 & 10/10 & 5.2 [5.1, 5.6] & 0.00 & 0.0 & 0.0 & 25 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 5.1 [4.6, 5.2] & 0.00 & 0.0 & 0.0 & 22 \\
+ & Loop & Enforced & 10/10 & 10/10 & 5.4 [4.7, 5.7] & 0.00 & 0.0 & 0.0 & 24 \\
+ & Loop & Bypass & 10/10 & 10/10 & 5.1 [4.6, 5.6] & 0.00 & 0.0 & 0.0 & 23 \\
+\cmidrule(l){2-10}
+\multirow{6}{*}{Controller bug (target)} & Rules & Enforced & 5/10 & 0/10 & 30.1 [9.2, 50.0] & 6.00 & 19.9 & 0.5 & 179 \\
+ & Rules & Bypass & 9/10 & 0/10 & 25.8 [11.2, 37.4] & 36.20 & 0.0 & 0.0 & 171 \\
+ & Rules+Gov+R4s & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.30 & 1.4 & 0.3 & 318 \\
+ & Rules+Gov+R4s & Bypass & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 1.50 & 0.0 & 1.0 & 321 \\
+ & Loop & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.30 & 1.4 & 1.3 & 319 \\
+ & Loop & Bypass & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 1.00 & 0.0 & 2.0 & 319 \\
+\cmidrule(l){2-10}
+\multirow{9}{*}{Stale policy (frozen target)} & Rules & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 6.00 & 37.1 & 2.0 & 294 \\
+ & Rules & Bypass & 10/10 & 0/10 & 5.6 [4.4, 7.9] & 3.10 & 0.0 & 0.0 & 25 \\
+ & Rules+Gov+R4s & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 2.0 & 1.0 & 294 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 0/10 & 5.1 [4.6, 5.1] & 1.00 & 0.0 & 0.0 & 22 \\
+ & Loop & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 2.0 & 2.0 & 294 \\
+ & Loop & Bypass & 10/10 & 0/10 & 4.9 [4.6, 5.1] & 1.00 & 0.0 & 0.0 & 21 \\
+ & Rules & Fail-open & 10/10 & 0/10 & 6.9 [4.6, 7.9] & 4.10 & 0.1 & 0.0 & 28 \\
+ & Rules+Gov+R4s & Fail-open & 10/10 & 0/10 & 4.6 [4.4, 5.6] & 1.00 & 0.0 & 0.0 & 22 \\
+ & Loop & Fail-open & 10/10 & 0/10 & 5.1 [4.6, 5.4] & 1.00 & 0.0 & 0.0 & 22 \\
+\cmidrule(l){2-10}
+\multirow{9}{*}{Authority paused} & Rules & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.40 & 44.7 & 2.9 & 309 \\
+ & Rules & Bypass & 10/10 & 4/10 & 6.6 [4.6, 7.4] & 1.30 & 0.0 & 0.0 & 24 \\
+ & Rules+Gov+R4s & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 2.0 & 1.0 & 309 \\
+ & Rules+Gov+R4s & Bypass & 10/10 & 10/10 & 5.1 [4.6, 5.2] & 0.00 & 0.0 & 0.0 & 23 \\
+ & Loop & Enforced & 0/10 & 0/10 & 50.0 [50.0, 50.0]$^{c}$ & 0.00 & 2.0 & 2.0 & 309 \\
+ & Loop & Bypass & 10/10 & 10/10 & 4.9 [4.6, 5.1] & 0.00 & 0.0 & 0.0 & 22 \\
+ & Rules & Fail-open & 10/10 & 0/10 & 9.2 [8.7, 10.2] & 7.10 & 0.0 & 0.0 & 39 \\
+ & Rules+Gov+R4s & Fail-open & 10/10 & 10/10 & 5.6 [5.1, 6.1] & 0.00 & 0.0 & 0.0 & 26 \\
+ & Loop & Fail-open & 10/10 & 10/10 & 5.6 [5.1, 5.7] & 0.00 & 0.0 & 0.0 & 27 \\
+\end{longtable}

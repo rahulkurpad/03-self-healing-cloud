@@ -32,6 +32,7 @@ the paper or if a fast decision matters more than venue fit.
 | `data_code_availability.md` | Data and code availability statement |
 | `ai_disclosure.md` | AI-use disclosure as placed in the Acknowledgment, with the IEEE policy it follows |
 | `checklist.md` | Pre-submission checklist; items marked **HUMAN** need the author |
+| `READINESS_CHECKLIST.md` | Final 20-item readiness checklist with evidence per row; `make readiness` checks it |
 | `build_submission.sh` | Rebuilds every PDF here from `paper/` with tectonic 0.17.0 |
 | `SHA256SUMS` | Hashes of the built PDFs |
 

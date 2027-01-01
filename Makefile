@@ -1,15 +1,17 @@
 # One-command reproduction: `make reproduce`
-# Order: environment, tests, held-out experiments (needs results/freeze.json), the local testbed (needs
-# results/testbed/freeze.json), report, scan, then the optional PDF.
+# Order: environment, tests, held-out experiments (needs results/freeze.json), a rerun of the local process testbed
+# into results/testbed/rerun/ (needs results/testbed/freeze.json), a rerun of the container testbed's first final seed (needs results/container/
+# freeze.json and Finch; skipped with a notice without Finch), report, scan, then the optional PDF.
 PY ?= python3
 VENV ?= .venv
 BIN := $(VENV)/bin
 # The package is imported from src/ directly; nothing is installed into the environment except the locked wheels.
 export PYTHONPATH := $(CURDIR)/src
 
-.PHONY: reproduce venv test experiments dev testbed testbed-dev report paper submission scan verify-pdf clean
+.PHONY: reproduce venv test experiments dev testbed testbed-rerun testbed-dev container container-dev container-tuning \
+	container-rerun container-rerun-full report paper submission scan verify-pdf readiness clean
 
-reproduce: venv test experiments testbed report scan paper
+reproduce: venv test experiments testbed-rerun container-rerun report scan paper
 	@echo "Reproduction complete: results/ and paper/ tables, figures and numbers. PDF: see the paper step above."
 
 venv:
@@ -31,13 +33,51 @@ TB_WORKERS ?= 5
 testbed:
 	$(BIN)/python scripts/run_testbed.py --workers $(TB_WORKERS)
 
+# Reproduction: rerun the frozen testbed grid into results/testbed/rerun/ (not shipped) and compare it with the
+# released runs, which are left untouched. TB_RERUN_SEEDS limits the seeds (empty: all ten, about 65 minutes).
+TB_RERUN_SEEDS ?=
+testbed-rerun:
+	rm -rf results/testbed/rerun
+	$(BIN)/python scripts/run_testbed.py --rerun results/testbed/rerun $(if $(TB_RERUN_SEEDS),--seeds $(TB_RERUN_SEEDS)) \
+		--workers $(TB_WORKERS)
+	$(BIN)/python scripts/testbed_report.py --compare results/testbed/rerun
+
 testbed-dev:
 	$(BIN)/python scripts/run_testbed.py --dev --workers $(TB_WORKERS)
 	$(BIN)/python scripts/testbed_report.py results/testbed/dev
 
+# Container testbed: 14 service containers per deployment in the local Finch VM, real faults, an independent
+# permission authority. scripts/container_step.sh starts the VM only if it is stopped (and then stops it again),
+# builds the image if it is missing, and removes every testbed container and network on exit.
+CX_WORKERS ?= 4
+CX_RERUN_SEEDS ?= 1
+container-dev:
+	sh scripts/container_step.sh $(BIN)/python scripts/run_container.py --split dev --workers $(CX_WORKERS)
+	$(BIN)/python scripts/container_report.py results/container/dev
+
+container-tuning:
+	sh scripts/container_step.sh $(BIN)/python scripts/run_container.py --split tuning --workers $(CX_WORKERS)
+	$(BIN)/python scripts/container_report.py results/container/tuning
+
+# The final grid on fresh seeds; refuses to run if the code differs from the freeze or if it has already run.
+container:
+	sh scripts/container_step.sh $(BIN)/python scripts/run_container.py --workers $(CX_WORKERS)
+
+# Reproduction: rerun the frozen final grid on its first CX_RERUN_SEEDS seeds into results/container/rerun/
+# (not shipped) and compare it with the released runs; container-rerun-full reruns all final seeds (hours).
+container-rerun:
+	rm -rf results/container/rerun
+	sh scripts/container_step.sh $(BIN)/python scripts/run_container.py --rerun results/container/rerun \
+		$(if $(CX_RERUN_SEEDS),--seeds $(CX_RERUN_SEEDS)) --workers $(CX_WORKERS)
+	$(BIN)/python scripts/container_report.py --compare results/container/rerun
+
+container-rerun-full:
+	$(MAKE) container-rerun CX_RERUN_SEEDS=
+
 report:
 	$(BIN)/python scripts/make_report.py
 	$(BIN)/python scripts/testbed_report.py
+	$(BIN)/python scripts/container_report.py
 
 scan:
 	$(BIN)/python scripts/scan_repo.py
@@ -49,6 +89,10 @@ paper:
 # Anonymous and named submission PDFs and the cover letter (needs tectonic 0.17.0).
 submission:
 	sh submission/build_submission.sh
+
+# Exit 0 only if every row of submission/READINESS_CHECKLIST.md is PASS or NOT-APPLICABLE.
+readiness:
+	$(BIN)/python scripts/check_readiness.py
 
 verify-pdf:
 	cd paper && shasum -a 256 -c paper.pdf.sha256

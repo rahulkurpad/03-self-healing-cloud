@@ -112,3 +112,20 @@ real operator performance, or for validating any production system.
 
 None. No credentials, personal data, or real infrastructure identifiers. Service and permission names
 are fictional.
+
+## Container testbed (`results/container/`)
+
+Measured, not simulated. Each row of `runs.csv` is one 60 s episode in which 14 service containers in the local
+Finch virtual machine receive one of 15 real fault scenarios and one of three unchanged controllers acts through an
+actuator in one of three envelope modes (enforced, bypass, fail-open). Final seeds 70000-70009, 96 cells, run
+once after the freeze. No real system, user or personal data are involved.
+
+| File | Description |
+| --- | --- |
+| `PREREGISTRATION.md` | Design, the seven primary contrasts, test, correction and definitions, hashed into the freeze |
+| `freeze.json` | Code hashes (container, process testbed, simulator), splits, cells, constants, contrasts, preregistration hash |
+| `runs.csv` | Per-episode metrics: recovery, TTR (censored at 50 s), unready service-seconds, executed, denied, false, policy-violating and unsafe restarts, escalations, verification failures, unexpected exits and kernel OOM kills, permit, restart, scrape, poll and reset times, host and VM load |
+| `traces/*.json` | Per episode: fault plan, injections with timestamps, oracle trace, every action with its envelope decision, the authority's log, controller audit logs and escalations |
+| `summary.csv`, `primary_contrasts.json` | Per-cell summaries with intervals; the seven contrasts with p-values and Holm-adjusted p-values |
+| `environment.json` | Software and runtime versions, image id and package versions, workers, timestamps, errors, the listener audit (host sockets of the published ports) and the cleanup record |
+| `dev_log.md`, `tuning/` | Development and tuning history; the tuning split's runs (288 episodes, seeds 1000-1002), whose traces are not shipped |

@@ -1,0 +1,21 @@
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Rules} & \multicolumn{3}{c}{Rules+Gov+R4s} & \multicolumn{3}{c}{Loop} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+Per episode (mean) & Enforced & Bypass & Fail-open & Enforced & Bypass & Fail-open & Enforced & Bypass & Fail-open \\
+\midrule
+Executed restarts & 4.35 & 9.89 & 4.65 & 1.33 & 1.60 & 1.00 & 0.77 & 1.00 & 1.00 \\
+Denied requests & 11.31 & 0.00 & 0.05 & 0.45 & 0.00 & 0.00 & 0.43 & 0.00 & 0.00 \\
+Escalations & 0.51 & 0.00 & 0.00 & 0.49 & 0.34 & 0.00 & 0.89 & 0.62 & 0.00 \\
+Approval requests & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Verification failures & 0.00 & 0.00 & 0.00 & 0.29 & 0.34 & 0.00 & 0.02 & 0.08 & 0.00 \\
+Containment-only & 0.00 & 0.00 & 0.00 & 0.29 & 0.34 & 0.00 & 0.02 & 0.08 & 0.00 \\
+Rollback attempts & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Unexpected exits & 0.37 & 0.43 & 0.05 & 0.35 & 0.33 & 0.00 & 0.35 & 0.33 & 0.00 \\
+Kernel OOM kills & 0.35 & 0.30 & 0.00 & 0.35 & 0.33 & 0.00 & 0.35 & 0.29 & 0.00 \\
+Blast of false restarts & 8.40 & 23.95 & 10.75 & 0.92 & 1.23 & 0.00 & 0.08 & 0.22 & 0.00 \\
+Permit latency (ms) & 42 & -- & 303 & 225 & -- & 303 & 255 & -- & 303 \\
+Restart time (ms) & 1024 & 969 & 863 & 1027 & 939 & 917 & 829 & 826 & 759 \\
+Episodes & 150 & 150 & 20 & 150 & 150 & 20 & 150 & 150 & 20 \\
+\bottomrule
+\end{tabular}

@@ -9,9 +9,35 @@ sys.path.insert(0, str(ROOT / "src"))
 from shctestbed import analysis as A  # noqa: E402
 
 TB, PAPER = ROOT / "results" / "testbed", ROOT / "paper"
-src = Path(sys.argv[1]) if len(sys.argv) > 1 else TB
+COMPARE = len(sys.argv) > 2 and sys.argv[1] == "--compare"
+src = Path(sys.argv[2] if COMPARE else sys.argv[1]) if len(sys.argv) > 1 else TB
+
+
+def compare(rerun: Path) -> None:
+    """Released versus rerun cells on the rerun's seeds: recovered and clean counts side by side (wall-clock runs
+    reproduce decisions in distribution, not to the millisecond)."""
+    new = A.load(rerun / "runs.csv")
+    seeds = {int(r["seed"]) for r in new}
+    old = [r for r in A.load(TB / "runs.csv") if int(r["seed"]) in seeds]
+    so, sn = A.summarise(old), A.summarise(new)
+    lines, same = ["scenario,controller,n,released_recovered,rerun_recovered,released_clean,rerun_clean"], 0
+    for cell, d in sn.items():
+        o = so[cell]
+        same += o["recovered"][0] == d["recovered"][0] and o["clean"][0] == d["clean"][0]
+        lines.append(f"{cell[0]},{cell[1]},{d['recovered'][1]},{o['recovered'][0]},{d['recovered'][0]},"
+                     f"{o['clean'][0]},{d['clean'][0]}")
+    (rerun / "comparison.csv").write_text("\n".join(lines) + "\n")
+    print(f"testbed rerun: {len(new)} episodes on seeds {sorted(seeds)}; {same} of {len(sn)} cells have the same "
+          "recovered and clean counts as the released runs")
+
 
 if __name__ == "__main__":
+    if COMPARE:
+        if not (src / "runs.csv").exists():
+            print("testbed compare: no rerun; skipped")
+            sys.exit(0)
+        compare(src)
+        sys.exit(0)
     if not (src / "runs.csv").exists():
         print("testbed report: no runs.csv; skipped")
         sys.exit(0)

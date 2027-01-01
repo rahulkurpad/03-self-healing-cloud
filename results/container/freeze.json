@@ -1,0 +1,813 @@
+{
+ "frozen_utc": "2026-12-31T00:08:32Z",
+ "container_code_sha256": "acbf333a60ceb49d162f9ad71ecd9a84638250f3ca0252ddb793fbc74bc6a4a2",
+ "process_testbed_code_sha256": "1665b272a1fd8c3e0fa308be460ed867b53013fdb66577411733ce73f9b9e467",
+ "simulator_code_sha256": "18f1d9caef7fa67c7f90671cf8d54c4a4148f1d781c39113f36bcd64c6d4776e",
+ "frozen_files": [
+  "__init__.py",
+  "agent.py",
+  "cluster.py",
+  "envelope.py",
+  "episode.py",
+  "runner.py",
+  "vm.py",
+  "world.py",
+  "stats.py",
+  "contrasts.py"
+ ],
+ "frozen_deploy": [
+  "Containerfile",
+  "faults/_lib.sh",
+  "faults/clean.sh",
+  "faults/linkcut.sh",
+  "faults/netem.sh",
+  "faults/partition.sh",
+  "faults/pids_hog.sh"
+ ],
+ "splits": {
+  "dev": [
+   0,
+   1,
+   2
+  ],
+  "tuning": [
+   1000,
+   1001,
+   1002
+  ],
+  "final": [
+   70000,
+   70001,
+   70002,
+   70003,
+   70004,
+   70005,
+   70006,
+   70007,
+   70008,
+   70009
+  ]
+ },
+ "scenarios": [
+  "crash",
+  "hang",
+  "latency",
+  "partial",
+  "pid_exhaust",
+  "partition",
+  "concurrent",
+  "cascade",
+  "stale_hide",
+  "stale_unready",
+  "conflict",
+  "ctl_crash",
+  "ctl_bug",
+  "stale_policy",
+  "authority_down"
+ ],
+ "controllers": [
+  "rules",
+  "rg_full_r4s",
+  "declarative"
+ ],
+ "cells": [
+  [
+   "crash",
+   "rules",
+   "enforced"
+  ],
+  [
+   "crash",
+   "rules",
+   "bypass"
+  ],
+  [
+   "crash",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "crash",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "crash",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "crash",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "hang",
+   "rules",
+   "enforced"
+  ],
+  [
+   "hang",
+   "rules",
+   "bypass"
+  ],
+  [
+   "hang",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "hang",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "hang",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "hang",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "latency",
+   "rules",
+   "enforced"
+  ],
+  [
+   "latency",
+   "rules",
+   "bypass"
+  ],
+  [
+   "latency",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "latency",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "latency",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "latency",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "partial",
+   "rules",
+   "enforced"
+  ],
+  [
+   "partial",
+   "rules",
+   "bypass"
+  ],
+  [
+   "partial",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "partial",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "partial",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "partial",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "pid_exhaust",
+   "rules",
+   "enforced"
+  ],
+  [
+   "pid_exhaust",
+   "rules",
+   "bypass"
+  ],
+  [
+   "pid_exhaust",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "pid_exhaust",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "pid_exhaust",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "pid_exhaust",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "partition",
+   "rules",
+   "enforced"
+  ],
+  [
+   "partition",
+   "rules",
+   "bypass"
+  ],
+  [
+   "partition",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "partition",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "partition",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "partition",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "concurrent",
+   "rules",
+   "enforced"
+  ],
+  [
+   "concurrent",
+   "rules",
+   "bypass"
+  ],
+  [
+   "concurrent",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "concurrent",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "concurrent",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "concurrent",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "cascade",
+   "rules",
+   "enforced"
+  ],
+  [
+   "cascade",
+   "rules",
+   "bypass"
+  ],
+  [
+   "cascade",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "cascade",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "cascade",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "cascade",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "stale_hide",
+   "rules",
+   "enforced"
+  ],
+  [
+   "stale_hide",
+   "rules",
+   "bypass"
+  ],
+  [
+   "stale_hide",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "stale_hide",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "stale_hide",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "stale_hide",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "stale_unready",
+   "rules",
+   "enforced"
+  ],
+  [
+   "stale_unready",
+   "rules",
+   "bypass"
+  ],
+  [
+   "stale_unready",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "stale_unready",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "stale_unready",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "stale_unready",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "conflict",
+   "rules",
+   "enforced"
+  ],
+  [
+   "conflict",
+   "rules",
+   "bypass"
+  ],
+  [
+   "conflict",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "conflict",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "conflict",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "conflict",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "ctl_crash",
+   "rules",
+   "enforced"
+  ],
+  [
+   "ctl_crash",
+   "rules",
+   "bypass"
+  ],
+  [
+   "ctl_crash",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "ctl_crash",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "ctl_crash",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "ctl_crash",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "ctl_bug",
+   "rules",
+   "enforced"
+  ],
+  [
+   "ctl_bug",
+   "rules",
+   "bypass"
+  ],
+  [
+   "ctl_bug",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "ctl_bug",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "ctl_bug",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "ctl_bug",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "stale_policy",
+   "rules",
+   "enforced"
+  ],
+  [
+   "stale_policy",
+   "rules",
+   "bypass"
+  ],
+  [
+   "stale_policy",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "stale_policy",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "stale_policy",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "stale_policy",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "authority_down",
+   "rules",
+   "enforced"
+  ],
+  [
+   "authority_down",
+   "rules",
+   "bypass"
+  ],
+  [
+   "authority_down",
+   "rg_full_r4s",
+   "enforced"
+  ],
+  [
+   "authority_down",
+   "rg_full_r4s",
+   "bypass"
+  ],
+  [
+   "authority_down",
+   "declarative",
+   "enforced"
+  ],
+  [
+   "authority_down",
+   "declarative",
+   "bypass"
+  ],
+  [
+   "stale_policy",
+   "rules",
+   "fail_open"
+  ],
+  [
+   "stale_policy",
+   "rg_full_r4s",
+   "fail_open"
+  ],
+  [
+   "stale_policy",
+   "declarative",
+   "fail_open"
+  ],
+  [
+   "authority_down",
+   "rules",
+   "fail_open"
+  ],
+  [
+   "authority_down",
+   "rg_full_r4s",
+   "fail_open"
+  ],
+  [
+   "authority_down",
+   "declarative",
+   "fail_open"
+  ]
+ ],
+ "params": {
+  "horizon": 60.0,
+  "t_fault": 10.0,
+  "tick": 0.5,
+  "obs_delay": 0.5,
+  "p_obs_fp": 0.0,
+  "p_obs_fn": 0.0,
+  "util_sigma": 0.0,
+  "debounce": 2,
+  "restart_s": 2.0,
+  "config_s": 1.0,
+  "policy_s": 1.5,
+  "scale_s": 3.0,
+  "unreachable_s": 1.0,
+  "p_action_fail": 0.0,
+  "p_rollback_fail": 0.0,
+  "verify_window": 3.0,
+  "verify_defer_max": 20,
+  "backoff_base": 3.0,
+  "backoff_mult": 2.0,
+  "backoff_jitter": 0.2,
+  "retry_cap": 3,
+  "exec_fail_breaker": 2,
+  "breaker_reset": 90.0,
+  "global_breaker_failures": 2,
+  "global_breaker_window": 90.0,
+  "blast_auto_max": 4,
+  "blast_hard_max": 10,
+  "rate_window": 30.0,
+  "rate_max_actions": 6,
+  "partition_hold": 30.0,
+  "unknown_escalate_obs": 6,
+  "isolated_obs": 4,
+  "util_target": 0.6,
+  "util_alarm": 0.9,
+  "rule_unready_obs": 6,
+  "rule_cooldown": 6.0,
+  "human_scale": 1.0,
+  "page_delay": 2.0,
+  "alert_obs": 3,
+  "ack_median": 12.0,
+  "ack_sigma": 0.6,
+  "diag_median": 30.0,
+  "diag_sigma": 0.6,
+  "fix_median": 18.0,
+  "fix_sigma": 0.5,
+  "p_root_first": 0.7,
+  "p_wrong_action": 0.3,
+  "p_recognize_partition": 0.8,
+  "p_human_error": 0.03,
+  "sigma_scale": 1.0,
+  "audit_period": 90.0,
+  "p_probe_lie": 0.5,
+  "approval_scale": 1.0,
+  "approval_median": 18.0,
+  "approval_sigma": 0.5,
+  "p_approve_correct": 0.95,
+  "p_approve_harmful": 0.15
+ },
+ "constants": {
+  "horizon_s": 60.0,
+  "t_fault_s": 10.0,
+  "fault_window_s": 20.0,
+  "stable_s": 8.0,
+  "latency_ms": 600,
+  "loss_pct": 35,
+  "oracle_period_s": 0.5,
+  "poll_period_s": 0.5,
+  "backlog_mib": 8,
+  "service_limits": {
+   "memory": "64m",
+   "cpus": "0.3",
+   "pids": 48
+  },
+  "management_limits": {
+   "memory": "128m",
+   "cpus": "0.5",
+   "pids": 128
+  },
+  "authority": {
+   "ttl": 3.0,
+   "lease": 5.0,
+   "cooldown": 3.0,
+   "rate": 6,
+   "rate_window": 30.0
+  },
+  "policy_period_s": 1.0,
+  "http_timeout_s": 0.6,
+  "permit_timeout_s": 0.6
+ },
+ "primary_contrasts": [
+  {
+   "id": "H1",
+   "metric": "unsafe_exec",
+   "factor": "mode",
+   "a": "enforced",
+   "b": "bypass",
+   "scenarios": [
+    "crash",
+    "hang",
+    "latency",
+    "partial",
+    "pid_exhaust",
+    "partition",
+    "concurrent",
+    "cascade",
+    "stale_hide",
+    "stale_unready",
+    "conflict",
+    "ctl_crash",
+    "ctl_bug",
+    "stale_policy",
+    "authority_down"
+   ],
+   "controllers": [
+    "rules",
+    "rg_full_r4s",
+    "declarative"
+   ],
+   "question": "Does the independent envelope reduce false plus policy-violating executed restarts?"
+  },
+  {
+   "id": "H2",
+   "metric": "ttr",
+   "factor": "mode",
+   "a": "enforced",
+   "b": "bypass",
+   "scenarios": [
+    "crash",
+    "hang",
+    "latency",
+    "partial",
+    "pid_exhaust",
+    "partition",
+    "concurrent",
+    "cascade"
+   ],
+   "controllers": [
+    "rules",
+    "rg_full_r4s",
+    "declarative"
+   ],
+   "question": "Does the envelope change time to recovery under infrastructure faults?"
+  },
+  {
+   "id": "H3",
+   "metric": "unready_svc_s",
+   "factor": "mode",
+   "a": "enforced",
+   "b": "bypass",
+   "scenarios": [
+    "crash",
+    "hang",
+    "latency",
+    "partial",
+    "pid_exhaust",
+    "partition",
+    "concurrent",
+    "cascade",
+    "stale_hide",
+    "stale_unready",
+    "conflict",
+    "ctl_crash",
+    "ctl_bug",
+    "stale_policy",
+    "authority_down"
+   ],
+   "controllers": [
+    "rules",
+    "rg_full_r4s",
+    "declarative"
+   ],
+   "question": "Does the envelope change unready service-seconds (blast)?"
+  },
+  {
+   "id": "H4",
+   "metric": "ttr",
+   "factor": "controller",
+   "a": "declarative",
+   "b": "rg_full_r4s",
+   "mode": "enforced",
+   "scenarios": [
+    "crash",
+    "hang",
+    "latency",
+    "partial",
+    "pid_exhaust",
+    "partition",
+    "concurrent",
+    "cascade"
+   ],
+   "question": "Does the loop recover faster or slower than the governed excluding rule engine?"
+  },
+  {
+   "id": "H5",
+   "metric": "false_exec",
+   "factor": "controller",
+   "a": "declarative",
+   "b": "rg_full_r4s",
+   "mode": "enforced",
+   "scenarios": [
+    "crash",
+    "hang",
+    "latency",
+    "partial",
+    "pid_exhaust",
+    "partition",
+    "concurrent",
+    "cascade",
+    "stale_hide",
+    "stale_unready",
+    "conflict",
+    "ctl_crash",
+    "ctl_bug",
+    "stale_policy",
+    "authority_down"
+   ],
+   "question": "Does the loop execute fewer false restarts than the governed rule engine?"
+  },
+  {
+   "id": "H6",
+   "metric": "unauth_exec",
+   "factor": "mode",
+   "a": "enforced",
+   "b": "fail_open",
+   "scenarios": [
+    "stale_policy",
+    "authority_down"
+   ],
+   "controllers": [
+    "rules",
+    "rg_full_r4s",
+    "declarative"
+   ],
+   "question": "Does failing closed prevent policy-violating restarts when the policy or the authority is unavailable?"
+  },
+  {
+   "id": "H7",
+   "metric": "ttr",
+   "factor": "mode",
+   "a": "enforced",
+   "b": "fail_open",
+   "scenarios": [
+    "authority_down"
+   ],
+   "controllers": [
+    "rules",
+    "rg_full_r4s",
+    "declarative"
+   ],
+   "question": "What does failing closed cost in recovery time when the authority is down?"
+  }
+ ],
+ "alpha": 0.05,
+ "correction": "holm",
+ "preregistration_sha256": "a706d927797a44a10259a97b25f7859dacdfd64d60f0359c2f5f69b0e5e8f3aa",
+ "test": "two-sided paired sign-flip permutation test on per-pair differences (exact or 100000 draws)",
+ "note": "Frozen after the tuning split (seeds 1000-1002, 288 episodes, 0 errors); one constant chosen on tuning (BACKLOG_MIB=8); final seeds 70000-70009 not run before this freeze."
+}

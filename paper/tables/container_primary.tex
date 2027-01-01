@@ -1,0 +1,13 @@
+\begin{tabular}{@{}llrcccccc@{}}
+\toprule
+ID & Contrast ($a - b$) & Pairs & Mean $a$ & Mean $b$ & Mean diff. [paired CI] & $a<b$ / $a>b$ & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+H1 & unsafe executed restarts: Enforced $-$ Bypass & 450 & 1.16 & 4.86 & -3.70 [-4.78, -2.71] & 160/17 & $<$0.001 & $<$0.001$^{*}$ \\
+H2 & TTR (s): Enforced $-$ Bypass & 240 & 18.38 & 18.39 & -0.01 [-0.73, 0.66] & 98/111 & 0.970 & 0.970 \\
+H3 & unready svc-s: Enforced $-$ Bypass & 450 & 128.31 & 91.26 & 37.05 [28.00, 46.09] & 178/272 & $<$0.001 & $<$0.001$^{*}$ \\
+H4 & TTR (s): Loop $-$ Rules+Gov+R4s & 80 & 29.52 & 11.54 & 17.98 [13.78, 22.34] & 18/62 & $<$0.001 & $<$0.001$^{*}$ \\
+H5 & false executed restarts: Loop $-$ Rules+Gov+R4s & 150 & 0.02 & 0.23 & -0.21 [-0.35, -0.10] & 12/0 & $<$0.001 & $<$0.001$^{*}$ \\
+H6 & policy-violating executed restarts: Enforced $-$ Fail-open & 60 & 0.00 & 1.00 & -1.00 [-1.40, -0.68] & 40/0 & $<$0.001 & $<$0.001$^{*}$ \\
+H7 & TTR (s): Enforced $-$ Fail-open & 30 & 50.00 & 6.97 & 43.03 [42.15, 43.78] & 0/30 & $<$0.001 & $<$0.001$^{*}$ \\
+\bottomrule
+\end{tabular}

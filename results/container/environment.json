@@ -1,0 +1,173 @@
+{
+ "python": "3.13.13",
+ "system": "Darwin",
+ "machine": "arm64",
+ "host_cpus": 10,
+ "workers": 4,
+ "started_utc": "2026-12-31T00:08:37Z",
+ "finished_utc": "2026-12-31T04:31:45Z",
+ "episodes": 960,
+ "completed": 960,
+ "errors": [],
+ "seeds": [
+  70000,
+  70009
+ ],
+ "container_code_sha256": "acbf333a60ceb49d162f9ad71ecd9a84638250f3ca0252ddb793fbc74bc6a4a2",
+ "process_testbed_code_sha256": "1665b272a1fd8c3e0fa308be460ed867b53013fdb66577411733ce73f9b9e467",
+ "simulator_code_sha256": "18f1d9caef7fa67c7f90671cf8d54c4a4148f1d781c39113f36bcd64c6d4776e",
+ "params": {
+  "horizon": 60.0,
+  "t_fault": 10.0,
+  "tick": 0.5,
+  "obs_delay": 0.5,
+  "p_obs_fp": 0.0,
+  "p_obs_fn": 0.0,
+  "util_sigma": 0.0,
+  "debounce": 2,
+  "restart_s": 2.0,
+  "config_s": 1.0,
+  "policy_s": 1.5,
+  "scale_s": 3.0,
+  "unreachable_s": 1.0,
+  "p_action_fail": 0.0,
+  "p_rollback_fail": 0.0,
+  "verify_window": 3.0,
+  "verify_defer_max": 20,
+  "backoff_base": 3.0,
+  "backoff_mult": 2.0,
+  "backoff_jitter": 0.2,
+  "retry_cap": 3,
+  "exec_fail_breaker": 2,
+  "breaker_reset": 90.0,
+  "global_breaker_failures": 2,
+  "global_breaker_window": 90.0,
+  "blast_auto_max": 4,
+  "blast_hard_max": 10,
+  "rate_window": 30.0,
+  "rate_max_actions": 6,
+  "partition_hold": 30.0,
+  "unknown_escalate_obs": 6,
+  "isolated_obs": 4,
+  "util_target": 0.6,
+  "util_alarm": 0.9,
+  "rule_unready_obs": 6,
+  "rule_cooldown": 6.0,
+  "human_scale": 1.0,
+  "page_delay": 2.0,
+  "alert_obs": 3,
+  "ack_median": 12.0,
+  "ack_sigma": 0.6,
+  "diag_median": 30.0,
+  "diag_sigma": 0.6,
+  "fix_median": 18.0,
+  "fix_sigma": 0.5,
+  "p_root_first": 0.7,
+  "p_wrong_action": 0.3,
+  "p_recognize_partition": 0.8,
+  "p_human_error": 0.03,
+  "sigma_scale": 1.0,
+  "audit_period": 90.0,
+  "p_probe_lie": 0.5,
+  "approval_scale": 1.0,
+  "approval_median": 18.0,
+  "approval_sigma": 0.5,
+  "p_approve_correct": 0.95,
+  "p_approve_harmful": 0.15
+ },
+ "runtime": {
+  "kernel": "6.18.41-94.142.amzn2023.aarch64",
+  "vm_cpus": "5",
+  "vm_mem_kib": "16341108",
+  "nerdctl": "v2.2.2",
+  "containerd": "v2.2.1",
+  "runc": "1.4.0",
+  "image_id": "sha256:d0c66ddcd25d5e5209bc7de34baa83451a6057c8720ae358a0636d4332c1bae4",
+  "image_packages": "iproute2=6.15.0-1 iptables=1.8.11-2",
+  "cgroup": "cgroup2fs"
+ },
+ "cleanup_before": {
+  "removed_containers": 0,
+  "removed_networks": 0,
+  "left_containers": 0,
+  "left_networks": 0
+ },
+ "cleanup_after": {
+  "removed_containers": 1,
+  "removed_networks": 0,
+  "left_containers": 0,
+  "left_networks": 0
+ },
+ "listener_audit": [
+  {
+   "slot": 0,
+   "ports": [
+    47100,
+    47101,
+    47102
+   ],
+   "sockets": [
+    "127.0.0.1:47100",
+    "127.0.0.1:47101",
+    "127.0.0.1:47102"
+   ],
+   "addresses": [
+    "127.0.0.1"
+   ]
+  },
+  {
+   "slot": 1,
+   "ports": [
+    47110,
+    47111,
+    47112
+   ],
+   "sockets": [
+    "127.0.0.1:47110",
+    "127.0.0.1:47111",
+    "127.0.0.1:47112"
+   ],
+   "addresses": [
+    "127.0.0.1"
+   ]
+  },
+  {
+   "slot": 2,
+   "ports": [
+    47120,
+    47121,
+    47122
+   ],
+   "sockets": [
+    "127.0.0.1:47120",
+    "127.0.0.1:47121",
+    "127.0.0.1:47122"
+   ],
+   "addresses": [
+    "127.0.0.1"
+   ]
+  },
+  {
+   "slot": 3,
+   "ports": [
+    47130,
+    47131,
+    47132
+   ],
+   "sockets": [
+    "127.0.0.1:47130",
+    "127.0.0.1:47131",
+    "127.0.0.1:47132"
+   ],
+   "addresses": [
+    "127.0.0.1"
+   ]
+  }
+ ],
+ "host_listeners_after": [],
+ "runs_csv_sha256": "d242d726b47393928d2d77b96347512a2d070eea597f02eb89d5078a48017f0d",
+ "argv": [
+  "--workers",
+  "4"
+ ]
+}

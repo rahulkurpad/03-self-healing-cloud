@@ -1,0 +1,15 @@
+{
+ "holm1979": {
+  "openalex": "https://openalex.org/W2121044470",
+  "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "year": 1979,
+  "venue": "Scandinavian Journal of Statistics",
+  "authors": [
+   "Sture Holm"
+  ],
+  "volume": "6",
+  "first_page": "65",
+  "last_page": "70",
+  "retrieved": "2026-12-30"
+ }
+}

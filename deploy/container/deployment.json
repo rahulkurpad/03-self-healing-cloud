@@ -1,0 +1,240 @@
+{
+ "runtime": "containerd via nerdctl, in the local lima VM of the Finch distribution; one root shell per role",
+ "image": {
+  "name": "shcx-base:1",
+  "containerfile": "deploy/container/Containerfile",
+  "agent": "src/shccontainer/agent.py (mounted read-only at /app/agent.py)"
+ },
+ "networks": {
+  "shcx0-<run>-svc": {
+   "subnet": "10.210.20.0/24",
+   "internal": true,
+   "note": "no route out of the VM; services, collector, oracle, authority"
+  },
+  "shcx0-<run>-mgmt": {
+   "subnet": "10.211.20.0/24",
+   "internal": false,
+   "note": "collector, oracle, authority, policy source"
+  }
+ },
+ "services": {
+  "db-a": {
+   "ip": "10.210.20.10",
+   "mac": "02:5c:00:00:00:0a",
+   "zone": "A",
+   "tier": 0,
+   "deps": [],
+   "published": null
+  },
+  "db-b": {
+   "ip": "10.210.20.11",
+   "mac": "02:5c:00:00:00:0b",
+   "zone": "B",
+   "tier": 0,
+   "deps": [],
+   "published": null
+  },
+  "cache": {
+   "ip": "10.210.20.12",
+   "mac": "02:5c:00:00:00:0c",
+   "zone": "A",
+   "tier": 0,
+   "deps": [],
+   "published": null
+  },
+  "idp": {
+   "ip": "10.210.20.13",
+   "mac": "02:5c:00:00:00:0d",
+   "zone": "B",
+   "tier": 0,
+   "deps": [],
+   "published": null
+  },
+  "queue": {
+   "ip": "10.210.20.14",
+   "mac": "02:5c:00:00:00:0e",
+   "zone": "B",
+   "tier": 0,
+   "deps": [],
+   "published": null
+  },
+  "auth": {
+   "ip": "10.210.20.15",
+   "mac": "02:5c:00:00:00:0f",
+   "zone": "A",
+   "tier": 1,
+   "deps": [
+    "idp",
+    "db-a"
+   ],
+   "published": null
+  },
+  "catalog": {
+   "ip": "10.210.20.16",
+   "mac": "02:5c:00:00:00:10",
+   "zone": "A",
+   "tier": 1,
+   "deps": [
+    "db-a",
+    "cache"
+   ],
+   "published": null
+  },
+  "orders": {
+   "ip": "10.210.20.17",
+   "mac": "02:5c:00:00:00:11",
+   "zone": "B",
+   "tier": 1,
+   "deps": [
+    "db-b",
+    "queue",
+    "auth"
+   ],
+   "published": null
+  },
+  "payments": {
+   "ip": "10.210.20.18",
+   "mac": "02:5c:00:00:00:12",
+   "zone": "B",
+   "tier": 1,
+   "deps": [
+    "db-b",
+    "auth"
+   ],
+   "published": null
+  },
+  "search": {
+   "ip": "10.210.20.19",
+   "mac": "02:5c:00:00:00:13",
+   "zone": "B",
+   "tier": 1,
+   "deps": [
+    "cache"
+   ],
+   "published": null
+  },
+  "inventory": {
+   "ip": "10.210.20.20",
+   "mac": "02:5c:00:00:00:14",
+   "zone": "A",
+   "tier": 1,
+   "deps": [
+    "db-a",
+    "queue"
+   ],
+   "published": null
+  },
+  "api-gw": {
+   "ip": "10.210.20.21",
+   "mac": "02:5c:00:00:00:15",
+   "zone": "A",
+   "tier": 2,
+   "deps": [
+    "auth",
+    "catalog",
+    "orders",
+    "search"
+   ],
+   "published": null
+  },
+  "checkout": {
+   "ip": "10.210.20.22",
+   "mac": "02:5c:00:00:00:16",
+   "zone": "A",
+   "tier": 2,
+   "deps": [
+    "orders",
+    "payments",
+    "inventory"
+   ],
+   "published": null
+  },
+  "web": {
+   "ip": "10.210.20.23",
+   "mac": "02:5c:00:00:00:17",
+   "zone": "A",
+   "tier": 3,
+   "deps": [
+    "api-gw",
+    "checkout"
+   ],
+   "published": null
+  }
+ },
+ "service_limits": {
+  "memory": "64m",
+  "cpus": "0.3",
+  "pids": 48,
+  "user": "65534:65534",
+  "cap_drop": "ALL",
+  "read_only_rootfs": true,
+  "no_new_privileges": true
+ },
+ "management": {
+  "collector": {
+   "published": "127.0.0.1:47100->8080/tcp",
+   "networks": [
+    "mgmt",
+    "svc"
+   ]
+  },
+  "oracle": {
+   "published": "127.0.0.1:47101->8080/tcp",
+   "networks": [
+    "mgmt",
+    "svc"
+   ]
+  },
+  "authority": {
+   "published": "127.0.0.1:47102->8080/tcp",
+   "networks": [
+    "mgmt",
+    "svc"
+   ]
+  },
+  "policysrc": {
+   "published": null,
+   "networks": [
+    "mgmt"
+   ]
+  }
+ },
+ "management_limits": {
+  "memory": "128m",
+  "cpus": "0.5",
+  "pids": 128,
+  "user": "65534:65534",
+  "cap_drop": "ALL",
+  "read_only_rootfs": true
+ },
+ "authority": {
+  "ttl": 3.0,
+  "lease": 5.0,
+  "cooldown": 3.0,
+  "rate": 6,
+  "rate_window": 30.0,
+  "policy_period_s": 1.0,
+  "checks": [
+   "policy fresh (age <= ttl)",
+   "restart of a known service",
+   "target not frozen",
+   "no unreleased lease on the target",
+   "cooldown since the last grant",
+   "global rate budget",
+   "target not ready from the authority's own probe"
+  ]
+ },
+ "tools": {
+  "network": "none",
+  "purpose": "supplies tc and iptables to deploy/container/faults/*.sh via nsenter"
+ },
+ "fault_scripts": [
+  "_lib.sh",
+  "clean.sh",
+  "linkcut.sh",
+  "netem.sh",
+  "partition.sh",
+  "pids_hog.sh"
+ ],
+ "host_exposure": "only the collector, oracle and authority ports, on 127.0.0.1; nothing else is published"
+}
